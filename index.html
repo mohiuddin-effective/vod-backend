@@ -2,6 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
 <meta name="theme-color" content="#B86D05" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +13,6 @@
 <meta name="description" content="Effective Education Hub (Effective EduHub) — Bangladesh-এর সেরা শিক্ষা ইকোসিস্টেম। Academy, Teachers, AI Tools, Higher Study, BCS, HSC, SSC ও আরও অনেক কিছু, এক প্ল্যাটফর্মে।">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Effective Education Hub">
-<meta name="keywords" content="Effective Education Hub, Effective EduHub, Education Hub, Edu Hub, Effective Hub, Effective Education, Education, BCS preparation, HSC SSC online class, Bangladesh EdTech">
 <title>Effective Education Hub (Effective EduHub) — Bangladesh's #1 EdTech Platform</title>
 <link rel="canonical" href="https://effectiveeducationhub.com/">
 <meta property="og:type" content="website">
@@ -590,6 +590,29 @@ textarea.tuh-in{min-height:76px;resize:vertical;}
 .tuh-x{position:absolute;top:10px;right:12px;border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--text2);}
 .tuh-msg{font-size:.78rem;margin-top:8px;color:var(--red);}
 .tuh-msg.ok{color:var(--green);}
+/* ── Wing finder (searchable list of every wing) + 4-step onboarding ── */
+.wf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
+.wf-chip{border:1.5px solid var(--border2);background:var(--card);color:var(--text);border-radius:999px;padding:6px 16px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
+.wf-chip[aria-pressed="true"]{background:var(--text);color:var(--card);border-color:var(--text);}
+.wf-search{display:block;width:100%;max-width:520px;border:1.5px solid var(--border2);background:var(--card);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;font-size:.92rem;}
+.wf-list{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--text);}
+.wf-list li{border-bottom:1px solid var(--border);}
+.wf-list li[hidden]{display:none;}
+.wf-list a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 8px;color:inherit;text-decoration:none;}
+.wf-list a:hover{background:var(--gold-dim);}
+.wf-ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--deep);font-size:1.3rem;}
+.wf-t{display:block;font-weight:700;font-size:1rem;}
+.wf-d{display:block;color:var(--text2);font-size:.82rem;line-height:1.5;}
+.wf-go{font-size:.78rem;font-weight:700;color:var(--gold);white-space:nowrap;}
+.wf-count{font-size:.78rem;color:var(--text3);margin-top:10px;}
+@media(max-width:560px){.wf-list a{grid-template-columns:44px 1fr;}.wf-go{display:none;}}
+.wf-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:wfs;}
+.wf-steps li{counter-increment:wfs;border-top:4px solid var(--gold);padding-top:10px;}
+.wf-steps li::before{content:counter(wfs,bengali);font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:1.6rem;color:var(--gold);}
+.wf-steps b{display:block;font-size:1rem;margin-bottom:4px;}
+.wf-steps span{display:block;color:var(--text2);font-size:.84rem;line-height:1.6;}
+@media(max-width:760px){.wf-steps{grid-template-columns:1fr 1fr;}}
+@media(max-width:420px){.wf-steps{grid-template-columns:1fr;}}
 .tuh-area{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:6px;margin-bottom:6px;}
 @media(max-width:640px){.tuh-area{grid-template-columns:1fr 1fr;}.tuh-user{margin-left:0;width:100%;}}
 .hs-careers{background:linear-gradient(125deg,#E8F8F8 0%,#C0E8E8 60%,#98D4D4 100%);}
@@ -1004,7 +1027,6 @@ footer ul li a:hover{color:var(--gold);}
 }
 .exp-card:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
 .exp-icon{font-size:1.2rem;}
-.exp-info{}
 .exp-name{font-size:.8rem;font-weight:700;color:#fff;}
 .exp-sub{font-size:.66rem;color:rgba(255,255,255,.6);}
 
@@ -2383,14 +2405,14 @@ body.dark-mode .dark-toggle-thumb{transform:translateX(13px);}
 html{scroll-behavior:smooth;}
 body{overflow-x:hidden;}
 .page:not(.active){content-visibility:hidden;contain-intrinsic-size:0 500px;}
-.search-results,.notif-list,#appDrawer{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.search-results,.notif-list,#appDrawer{overscroll-behavior:contain;}
 /* ── Reduced motion ── */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 /* ── Print ── */
 @media print{.app-header-bar,.app-tab-bar,#appDrawer,.daily-tip-bar,.toast,#appSplash{display:none!important;}.page{display:block!important;}body{padding:0!important;}}
 /* ── iOS fixes ── */
 @media(max-width:768px){.jni,.jf-input,.search-input{font-size:16px!important;}}
-select.jni,select.jf-select{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23887060' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px!important;}
+select.jni,select.jf-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23887060' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px!important;}
 /* ── User Journey Map ── */
 .uj-track-wrap{position:relative;overflow:hidden;}
 .uj-track{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:6px 4px 14px;scrollbar-width:none;}
@@ -2707,9 +2729,9 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
   .exam-history-table .eht-row span:nth-child(4) { display: none; }
 
   /* ── Nav & bars ── */
-  .ex-type-bar             { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ex-type-bar             { overflow-x: auto;}
   .ex-type-tab             { min-width: 100px; padding: 12px 14px; font-size: .78rem; }
-  .aw-tabs                 { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .aw-tabs                 { flex-wrap: nowrap; overflow-x: auto;padding-bottom: 4px; }
   .aw-tab                  { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; font-size: .78rem; }
 
   /* ── Hero right column hide on small phones ── */
@@ -2733,7 +2755,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
   .written-exam-box .mcq-hd { flex-wrap: wrap; gap: 8px; }
 
   /* ── Cross-link bar ── */
-  .cross-link-bar          { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px var(--page-px); gap: 8px; }
+  .cross-link-bar          { flex-wrap: nowrap; overflow-x: auto;padding: 10px var(--page-px); gap: 8px; }
   .cl-chip                 { white-space: nowrap; flex-shrink: 0; }
 
   /* ── Eco strip ── */
@@ -2924,9 +2946,8 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
   
   /* ── Improve scrollable tab bars ── */
   .aw-tabs, .ex-type-bar, .cross-link-bar, #martTabs, #exCatTabs {
-    -webkit-overflow-scrolling: touch;
+
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
   .aw-tabs::-webkit-scrollbar,
   .cross-link-bar::-webkit-scrollbar,
@@ -2942,7 +2963,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
   .inst-hero, .academy-hero, .teachers-hero { overflow: hidden; }
 
   /* ── Prevent table overflow ── */
-  .exam-history-table      { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .exam-history-table      { overflow-x: auto;}
   .eht-row                 { min-width: 320px; }
 
   /* ── Sticky exam type bar adjusted for app header ── */
@@ -3046,7 +3067,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .nac-thumb{width:120px;height:86px;border-radius:var(--r);background:linear-gradient(135deg,var(--deep),var(--lift));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;}
 .nac-cat{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
 .nac-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--text);transition:color .18s;margin-bottom:6px;}
-.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .nac-meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.67rem;color:var(--text3);}
 .nac-meta .nac-author{display:flex;align-items:center;gap:4px;}
 .nac-meta .nac-read{background:var(--deep);border-radius:4px;padding:1px 6px;}
@@ -3340,7 +3361,6 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .jn-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--indigo));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%;}
 .jn-prog-txt{font-size:.7rem;font-weight:700;color:var(--indigo);white-space:nowrap;}
 /* Steps */
-.jnf-role-wrap{}
 .jn-step{display:none;}
 .jn-step.active{display:block;animation:jnFadeIn .25s ease;}
 @keyframes jnFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -3987,6 +4007,35 @@ textarea.jni{min-height:80px;resize:vertical;}
   <span class="code-chip">EFFECTIVE30</span><p>| ৩১ মে পর্যন্ত</p>
   <button class="btn-offer" onclick="go('publications')">এখনই অর্ডার করুন</button>
 </div>
+<section style="padding-top:32px;padding-bottom:8px;" id="wingFinder" aria-labelledby="wfTitle">
+  <div class="wrap">
+    <div class="sec-hd"><div><div class="sec-lbl">🧭 সব উইং এক তালিকায়</div><div class="sec-ttl" id="wfTitle">যে উইংয়ে যেতে চান, <span class="bn">খুঁজে নিন</span></div></div></div>
+    <label for="wfQ" class="tuh-lbl" style="position:absolute;left:-9999px;">উইং খুঁজুন</label>
+    <input class="wf-search" id="wfQ" type="search" placeholder="যেমন: বিসিএস, কিডস, টিউশন, এআই" autocomplete="off">
+    <div class="wf-chips" role="group" aria-label="উইং ফিল্টার">
+      <button type="button" class="wf-chip" data-tag="all" aria-pressed="true">সব</button>
+      <button type="button" class="wf-chip" data-tag="learn" aria-pressed="false">পড়ুন</button>
+      <button type="button" class="wf-chip" data-tag="practice" aria-pressed="false">অনুশীলন করুন</button>
+      <button type="button" class="wf-chip" data-tag="kids" aria-pressed="false">শিশুদের জন্য</button>
+      <button type="button" class="wf-chip" data-tag="connect" aria-pressed="false">যুক্ত হোন</button>
+    </div>
+    <ul class="wf-list" id="wfList"></ul>
+    <p class="wf-count" id="wfCount" aria-live="polite"></p>
+    <p style="font-size:.74rem;color:var(--text3);margin-top:6px;">প্রতিটি উইংয়ের নিজস্ব লিংক আছে — বুকমার্ক করা বা বন্ধুকে পাঠানো যাবে।</p>
+  </div>
+</section>
+<section style="padding-top:28px;padding-bottom:28px;" aria-labelledby="wfHow">
+  <div class="wrap">
+    <div class="sec-hd"><div><div class="sec-lbl">🚀 শুরু করুন</div><div class="sec-ttl" id="wfHow">শুরু করা <span class="bn">কঠিন নয়</span></div></div></div>
+    <ol class="wf-steps">
+      <li><b>যোগ দিন</b><span>নিবন্ধন করুন, আপনার ভূমিকা বেছে নিন।</span></li>
+      <li><b>উইং বেছে নিন</b><span>স্কুল, বিসিএস, ভাষা বা কিডস — যেটা দরকার।</span></li>
+      <li><b>অনুশীলন করুন</b><span>মডেল টেস্ট দিন, ভুল থেকে শিখুন।</span></li>
+      <li><b>এগিয়ে চলুন</b><span>স্ট্রিক ও কয়েন জমিয়ে নিয়মিত থাকুন।</span></li>
+    </ol>
+    <div style="margin-top:18px;"><button type="button" class="btn-gold" onclick="go('join')">এখনই যোগ দিন →</button></div>
+  </div>
+</section>
 <section style="padding-top:32px;padding-bottom:8px;" id="ecosystemSection">
   <div class="wrap">
     <div class="sec-hd"><div><div class="sec-lbl">🌐 Ecosystem</div><div class="sec-ttl">আপনার <span class="bn">আগ্রহের বিষয়</span> বেছে নিন</div></div></div>
@@ -6891,7 +6940,7 @@ textarea.jni{min-height:80px;resize:vertical;}
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.5rem;">🔥</span><div><div style="font-weight:700;font-size:.88rem;">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.7rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:20px;">
               <div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.66rem;color:var(--text3);">পয়েন্ট</div></div>
@@ -7027,19 +7076,15 @@ textarea.jni{min-height:80px;resize:vertical;}
           <div class="form-group full"><label class="form-label">NID / পাসপোর্ট আপলোড *</label><div class="upload-box"><div class="ub-icon">📄</div><p>ফাইল ড্র্যাগ করুন বা ক্লিক করুন (JPG, PDF)</p></div></div>
           <div class="form-group full"><div class="form-check"><input type="checkbox" id="agreeT"><label for="agreeT">আমি Effective Teachers-এর শর্তাবলি পড়েছি এবং সম্মত হচ্ছি।</label></div></div>
         </div>
-        <button class="btn-gold" style="margin-top:20px;width:100%;justify-content:center;" onclick="(function(){
-          var name=document.getElementById('t-reg-name').value.trim();
-          var phone=document.getElementById('t-reg-phone').value.trim();
-          var email=document.getElementById('t-reg-email').value.trim();
-          var subject=document.getElementById('t-reg-subject').value.trim();
-          var edu=document.getElementById('t-reg-edu').value;
-          var exp=document.getElementById('t-reg-exp').value;
-          var bio=document.getElementById('t-reg-bio').value.trim();
-          var agree=document.getElementById('agreeT').checked;
+        <button class="btn-gold" style="margin-top:20px;width:100%;justify-content:center;" onclick="(()=>{
+          const val=id=>document.getElementById(id).value.trim();
+          const name=val('t-reg-name'), phone=val('t-reg-phone'), email=val('t-reg-email'), subject=val('t-reg-subject'), bio=val('t-reg-bio');
+          const edu=document.getElementById('t-reg-edu').value, exp=document.getElementById('t-reg-exp').value;
+          const agree=document.getElementById('agreeT').checked;
           if(!name||!phone||!email||!subject){showToast('⚠️ সব তারকা (*) চিহ্নিত ঘর পূরণ করুন');return;}
           if(!agree){showToast('⚠️ শর্তাবলিতে সম্মতি দিন');return;}
-          var msg='*Effective Teachers Registration*%0A%0Aনামঃ '+name+'%0Aফোনঃ '+phone+'%0Aইমেইলঃ '+email+'%0Aবিষয়ঃ '+subject+'%0Aশিক্ষাগত যোগ্যতাঃ '+edu+'%0Aঅভিজ্ঞতাঃ '+exp+'%0Aপরিচিতিঃ '+encodeURIComponent(bio);
-          window.open('https://wa.me/8801337008899?text='+msg,'_blank');
+          const msg=['*Effective Teachers Registration*','','নামঃ '+name,'ফোনঃ '+phone,'ইমেইলঃ '+email,'বিষয়ঃ '+subject,'শিক্ষাগত যোগ্যতাঃ '+edu,'অভিজ্ঞতাঃ '+exp,'পরিচিতিঃ '+bio].join('\n');
+          window.open('https://wa.me/8801337008899?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
           showToast('✅ রেজিস্ট্রেশন তথ্য WhatsApp-এ পাঠানো হচ্ছে!');
         })()">রেজিস্ট্রেশন সম্পন্ন করুন →</button>
       </div>
@@ -7991,7 +8036,7 @@ textarea.jni{min-height:80px;resize:vertical;}
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:6px;">Daily News Digest</div>
           <div style="font-family:'Noto Serif Bengali',serif;font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:14px;">প্রতিদিন সকালে সেরা শিক্ষা সংবাদ আপনার ইনবক্সে</div>
           <input id="newsEmailInput" placeholder="আপনার ইমেইল…" style="width:100%;padding:8px 12px;border:1px solid rgba(255,255,255,.15);border-radius:7px;background:rgba(255,255,255,.08);color:#fff;font-family:'Outfit',sans-serif;font-size:.8rem;margin-bottom:8px;outline:none;">
-          <button style="width:100%;padding:9px;background:var(--red);border:none;border-radius:7px;color:#fff;font-weight:700;font-size:.82rem;" onclick="(function(){var e=document.getElementById('newsEmailInput').value.trim();if(!e||!e.includes('@')){showToast('সঠিক ইমেইল লিখুন');return;}window.open('mailto:effectiveeducationhub@gmail.com?subject=Daily News Digest Subscription&body=আমি Daily News Digest সাবস্ক্রাইব করতে চাই। আমার ইমেইল: '+e,'_blank');showToast('✅ সাবস্ক্রিপশন সম্পন্ন! শীঘ্রই নিশ্চিত করা হবে।');})()">সাবস্ক্রাইব করুন</button>
+          <button style="width:100%;padding:9px;background:var(--red);border:none;border-radius:7px;color:#fff;font-weight:700;font-size:.82rem;" onclick="(()=>{const e=document.getElementById('newsEmailInput').value.trim();if(!e||!e.includes('@')){showToast('সঠিক ইমেইল লিখুন');return;}window.open('mailto:effectiveeducationhub@gmail.com?subject='+encodeURIComponent('Daily News Digest Subscription')+'&body='+encodeURIComponent('আমি Daily News Digest সাবস্ক্রাইব করতে চাই। আমার ইমেইল: '+e),'_blank');showToast('✅ সাবস্ক্রিপশন সম্পন্ন! শীঘ্রই নিশ্চিত করা হবে।');})()">সাবস্ক্রাইব করুন</button>
           <div style="font-size:.66rem;color:rgba(255,255,255,.3);margin-top:6px;">৪৮,০০০+ সাবস্ক্রাইবার</div>
         </div>
 
@@ -9672,7 +9717,7 @@ app = <span class="bp-fn">FastAPI</span>()
             <div class="dn-item"><span class="di-icon">📓</span>নোটস ও বুকমার্ক</div>
             <div class="dn-item"><span class="di-icon">🤖</span>AI Tutor</div>
             <div class="dn-item"><span class="di-icon">🎮</span>Leaderboard #১২</div>
-            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),\'dsh-std-coins\')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
+            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),'dsh-std-coins')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
             <div class="dn-item"><span class="di-icon">📦</span>অর্ডার হিস্ট্রি</div>
             <div class="dn-item"><span class="di-icon">💼</span>Career টুলস</div>
             <div class="dn-item"><span class="di-icon">💳</span>পেমেন্ট</div>
@@ -9680,7 +9725,7 @@ app = <span class="bp-fn">FastAPI</span>()
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.6rem;">🔥</span><div><div style="font-weight:700;font-size:.9rem;color:var(--text);">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.72rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:22px;"><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.68rem;color:var(--text3);">পয়েন্ট</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">#১২</div><div style="font-size:.68rem;color:var(--text3);">র‌্যাংক</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--green);">৳৫০</div><div style="font-size:.68rem;color:var(--text3);">ডিসকাউন্ট</div></div></div>
           </div>
@@ -10448,7 +10493,7 @@ const kwModuleTemplates = {
         <div class="kw-cvc-box" data-slot="2"></div>
       </div>
       <div class="kw-letter-grid" style="max-width:280px;">
-        ${['C','A','T'].sort(()=>Math.random()-0.5).map(l=>`<button class="kw-letter-btn" onclick="kwCvcPick('${l}')">${l}</button>`).join('')}
+        ${shuffled(['C','A','T']).map(l=>`<button class="kw-letter-btn" onclick="kwCvcPick('${l}')">${l}</button>`).join('')}
       </div>
       <div id="kwCvcResult" style="margin-top:10px;font-size:.85rem;font-weight:600;"></div>`;
   },
@@ -10618,7 +10663,7 @@ function kwClearTrace(){
 let kwAbacusRods = [];
 function kwBeadSound(){
   try{
-    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const ctx = new AudioContext();
     const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(600, ctx.currentTime);
@@ -10719,7 +10764,7 @@ function kwInitBrainGame(){
   const grid = document.getElementById('kwBrainGrid');
   if(!grid) return;
   const emojis = ['🐶','🐱','🐰','🐻','🦁','🐸','🐵','🐷'];
-  let deck = [...emojis, ...emojis].sort(()=>Math.random()-0.5);
+  let deck = shuffled([...emojis, ...emojis]);
   kwBrainState = { cards: deck, flipped: [], matched: 0 };
   grid.innerHTML = deck.map((e,i)=>`<div class="kw-brain-tile" data-idx="${i}" onclick="kwFlipBrainTile(${i})">❓</div>`).join('');
 }
@@ -11097,7 +11142,7 @@ function fdRenderCard(item){
     <div class="fd-card-actions">
       <button class="fd-action-btn" onclick="toggleFeedLike(${item.id}, this)" data-liked="0">👍 <span class="fd-like-count">${item.like_count}</span></button>
       <span class="fd-action-btn" style="cursor:default;">👁️ ${item.view_count}</span>
-      ${item.relevance_score!==undefined ? `<span class="fd-score-dbg" title="relevance score">score: ${item.relevance_score}</span>` : ''}
+      ${item.relevance_score!==undefined ? `<span class="fd-score-dbg" title="relevance score">score: ${Number(item.relevance_score)}</span>` : ''}
     </div>`;
   requestAnimationFrame(()=> setTimeout(()=>div.classList.add('in'), 20));
   return div;
@@ -11593,6 +11638,15 @@ function showToast(msg){
 //    Applied to AI-generated text below since it's the one place on
 //    this site where the text shown to a user wasn't written by us.
 // ══════════════════════════════════════════════════════
+// Unbiased Fisher–Yates shuffle (sort(()=>Math.random()-.5) is biased)
+function shuffled(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+// IDs that get placed inside inline onclick='...' strings: allow only [A-Za-z0-9_-]
+// (escapeHtml is NOT enough there, because the HTML parser decodes entities before JS runs)
+const safeId = v => /^[\w-]{1,64}$/.test(String(v)) ? String(v) : '';
 function escapeHtml(str){
   if(str===null || str===undefined) return '';
   return String(str)
@@ -11942,11 +11996,11 @@ async function admLoadApprovals(){
     ];
     tbody.innerHTML = rows.length ? rows.map(r=>{
       const scoreHtml = r.kind==='course'
-        ? (r.score!=null ? `<span style="color:${r.score>=85?'var(--green)':r.score>=70?'var(--gold)':'var(--red)'};font-weight:700;font-family:'JetBrains Mono',monospace;">${r.score}/১০০</span>` : '—')
+        ? (r.score!=null ? `<span style="color:${r.score>=85?'var(--green)':r.score>=70?'var(--gold)':'var(--red)'};font-weight:700;font-family:'JetBrains Mono',monospace;">${Number(r.score)}/১০০</span>` : '—')
         : `<span style="color:var(--teal);font-weight:700;">পর্যালোচনাধীন</span>`;
       const actionHtml = r.kind==='course'
-        ? `<button class="btn-teal btn-sm" onclick="admApproveCourse('${r.id}',this)">✅ অ্যাপ্রুভ</button> <button class="btn-sm" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(196,32,32,.25);border-radius:6px;padding:6px 10px;" onclick="admRejectCourse('${r.id}',this)">✕</button>`
-        : `<button class="btn-teal btn-sm" onclick="admVerifyTeacher('${r.id}',this)">✅ ভেরিফাই</button>`;
+        ? `<button class="btn-teal btn-sm" onclick="admApproveCourse('${safeId(r.id)}',this)">✅ অ্যাপ্রুভ</button> <button class="btn-sm" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(196,32,32,.25);border-radius:6px;padding:6px 10px;" onclick="admRejectCourse('${safeId(r.id)}',this)">✕</button>`
+        : `<button class="btn-teal btn-sm" onclick="admVerifyTeacher('${safeId(r.id)}',this)">✅ ভেরিফাই</button>`;
       return `<tr><td><strong>${escapeHtml(r.name)}</strong></td><td><span class="status-chip ${r.kind==='course'?'sc-blue':'sc-yellow'}">${r.type}</span></td><td>${timeAgo(r.date)}</td><td>${scoreHtml}</td><td>${actionHtml}</td></tr>`;
     }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text3);">পেন্ডিং কিছু নেই ✨</td></tr>';
   }catch(err){
@@ -11981,7 +12035,7 @@ async function admLoadPayouts(){
       <td style="color:var(--green);font-weight:600;">৳${Number(p.teacher_share).toLocaleString()}</td>
       <td>${p.status==='paid'
         ? '<span class="status-chip sc-green">পেআউট দেওয়া হয়েছে</span>'
-        : `<span class="status-chip sc-yellow">পেন্ডিং</span> <button class="btn-teal btn-sm" onclick="admPayOne('${p.id}',this)">পে করুন</button>`}</td></tr>
+        : `<span class="status-chip sc-yellow">পেন্ডিং</span> <button class="btn-teal btn-sm" onclick="admPayOne('${safeId(p.id)}',this)">পে করুন</button>`}</td></tr>
     `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text3);">কোনো পেআউট নেই</td></tr>';
   }catch(err){
     tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--red);">লোড ব্যর্থ হয়েছে</td></tr>';
@@ -13867,7 +13921,7 @@ const SB = {
 // Anonymous user key (stable per browser)
 function getOrCreateUserKey(){
   let k = localStorage.getItem('eeh_user_key');
-  if(!k){ k = 'u_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); localStorage.setItem('eeh_user_key',k); }
+  if(!k){ k = 'u_' + (globalThis.crypto?.randomUUID?.()?.replace(/-/g,'') || (Math.random().toString(36).slice(2,10) + Date.now().toString(36))); localStorage.setItem('eeh_user_key',k); }
   return k;
 }
 const MY_KEY = getOrCreateUserKey();
@@ -14382,11 +14436,16 @@ function closeShareModal(){
   document.getElementById('shareModal').classList.remove('open');
   document.body.style.overflow='';
 }
-function copyShareUrl(){
-  navigator.clipboard?.writeText(_shareUrl).then(()=>showToast('লিংক কপি হয়েছে!')).catch(()=>{
+async function copyShareUrl(){
+  try{
+    await navigator.clipboard.writeText(_shareUrl);
+    showToast('লিংক কপি হয়েছে!');
+  }catch(err){
+    // Clipboard API unavailable or denied: select the link so it can be copied by hand
     const inp=document.getElementById('shareUrlInput');
-    inp?.select(); document.execCommand('copy'); showToast('লিংক কপি হয়েছে!');
-  });
+    inp?.focus(); inp?.select();
+    showToast('লিংকটি সিলেক্ট করা হয়েছে — কপি করুন');
+  }
 }
 function shareToPlat(plat){
   const enc=encodeURIComponent(_shareUrl);
@@ -14427,7 +14486,7 @@ function renderCommPost(post, el){
     if(post.media_type === 'video'){
       mediaHtml = `<video src="${post.media_url}" controls style="width:100%;max-height:360px;border-radius:10px;margin-top:8px;background:#000;"></video>`;
     } else {
-      mediaHtml = `<img src="${post.media_url}" style="width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-top:8px;" loading="lazy">`;
+      mediaHtml = `<img src="${post.media_url}" alt="পোস্টের ছবি" style="width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-top:8px;" loading="lazy">`;
     }
   }
 
@@ -14588,7 +14647,7 @@ function commRenderAttachments(a){
   // commAddVideo) and validate it here again before building the embed URL
   // — the user's pasted URL is never used directly as a src.
   if(a.yt && /^[A-Za-z0-9_-]{6,20}$/.test(a.yt)){
-    html += `<div class="comm-yt-embed"><iframe src="https://www.youtube.com/embed/${a.yt}" title="YouTube video" frameborder="0" allow="encrypted-media" allowfullscreen loading="lazy"></iframe></div>`;
+    html += `<div class="comm-yt-embed"><iframe src="https://www.youtube.com/embed/${a.yt}" title="YouTube video" style="border:0" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`;
   }
   if(a.gif && COMM_GIF_SET.includes(a.gif)) html += `<div class="comm-gif-sticker">${a.gif}</div>`;
   return html;
@@ -14881,7 +14940,7 @@ function composerRenderPreview(){
   let mediaHtml = '';
   if(_composerState.media_url){
     mediaHtml = `<div class="comm-media-preview">
-      ${_composerState.media_type==='video' ? `<video src="${_composerState.media_url}" controls></video>` : `<img src="${_composerState.media_url}">`}
+      ${_composerState.media_type==='video' ? `<video src="${_composerState.media_url}" controls></video>` : `<img src="${_composerState.media_url}" alt="নির্বাচিত ছবির প্রিভিউ">`}
       <button class="comm-media-remove" onclick="delete _composerState.media_url;delete _composerState.media_type;composerRenderPreview()">✕</button>
     </div>`;
   }
@@ -15636,6 +15695,66 @@ async function tuhSetStatus(i,status){
   catch(e){ showToast(e.message); }
 }
 
+// ══ Wing finder: searchable + filterable list of every wing (deep-linkable via ?p=) ══
+const WF_WINGS = [
+  ['academy','🎓','একাডেমি','কোর্স ও রেকর্ডেড ক্লাস, ধাপে ধাপে','learn'],
+  ['bcs-prelim','💼','বিসিএস প্রিলিমিনারি','প্রিলি প্রস্তুতি ও অনুশীলন','learn practice'],
+  ['bank-jobs','🏦','ব্যাংক জব','ব্যাংক নিয়োগ পরীক্ষার প্রস্তুতি','learn practice'],
+  ['hsc-prep','🎒','এইচএসসি প্রস্তুতি','বোর্ড পরীক্ষার পড়া ও প্রস্তুতি','learn'],
+  ['ssc-prep','📘','এসএসসি প্রস্তুতি','বোর্ড পরীক্ষার পড়া ও প্রস্তুতি','learn'],
+  ['class8-jsc','📗','জেএসসি / ক্লাস ৮','ক্লাস ৮-এর পড়া ও প্রস্তুতি','learn'],
+  ['class5-psc','📙','পিএসসি / ক্লাস ৫','ক্লাস ৫-এর পড়া ও প্রস্তুতি','learn'],
+  ['ai','🤖','এআই টুলস','এআই টিউটর, স্টাডি প্ল্যান ও ফ্রি মডেল টেস্ট','learn practice'],
+  ['certifications','📜','পরীক্ষা ও সার্টিফিকেট','নিয়মিত পরীক্ষা ও সার্টিফিকেট','practice'],
+  ['kids','🧒','কিডস উইং','শিশুদের জন্য খেলতে খেলতে শেখা','kids learn'],
+  ['tuition','📍','টিউশন হাব','টিউটর ও টিউশন খুঁজুন, এলাকা অনুযায়ী','connect'],
+  ['community','👥','কমিউনিটি','স্টাডি রুম ও আলোচনা','connect'],
+  ['feed','📰','ফিড','আপনার আগ্রহ অনুযায়ী কনটেন্ট','connect learn'],
+  ['blog','✍️','ব্লগ','বাংলায় লেখা নিবন্ধ','learn'],
+  ['news','🗞️','নিউজ','শিক্ষা-খবর','learn'],
+  ['higherstudy','🌍','উচ্চশিক্ষা','দেশে-বিদেশে পড়াশোনার গাইড','learn'],
+  ['research','🔬','রিসার্চ','গবেষণা ও প্রকল্প','learn'],
+  ['careers','🧭','ক্যারিয়ার','চাকরি ও ক্যারিয়ার গাইড','connect learn'],
+  ['teachers','👩‍🏫','শিক্ষক','টিচার ও তাঁদের কোর্স','connect'],
+  ['publications','📚','প্রকাশনী','বই ও গাইড','learn'],
+  ['mart','🛒','মার্ট','শেখার উপকরণ কেনাকাটা','connect']
+];
+function wfInit(){
+  const ul = document.getElementById('wfList'), q = document.getElementById('wfQ'), cnt = document.getElementById('wfCount');
+  if(!ul || !q) return;
+  let tag = 'all';
+  const items = WF_WINGS.map(([id, ico, title, desc, tags]) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '?p=' + encodeURIComponent(id);
+    a.addEventListener('click', e => {
+      if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // let "open in new tab" work
+      e.preventDefault(); go(id);
+    });
+    const ic = Object.assign(document.createElement('span'), {className:'wf-ic', textContent:ico}); ic.setAttribute('aria-hidden','true');
+    const body = document.createElement('span');
+    body.append(Object.assign(document.createElement('span'),{className:'wf-t',textContent:title}),
+                Object.assign(document.createElement('span'),{className:'wf-d',textContent:desc}));
+    a.append(ic, body, Object.assign(document.createElement('span'),{className:'wf-go',textContent:'খুলুন →'}));
+    li.append(a); ul.append(li);
+    return {li, tags:tags.split(' '), text:(title+' '+desc+' '+id).toLowerCase()};
+  });
+  const apply = () => {
+    const s = q.value.trim().toLowerCase(); let shown = 0;
+    items.forEach(it => {
+      const ok = (tag === 'all' || it.tags.includes(tag)) && (!s || it.text.includes(s));
+      it.li.hidden = !ok; if(ok) shown++;
+    });
+    cnt.textContent = shown ? shown + 'টি উইং দেখানো হচ্ছে' : 'এই নামে কোনো উইং পাওয়া যায়নি — অন্য শব্দ দিয়ে খুঁজে দেখুন।';
+  };
+  q.addEventListener('input', apply);
+  document.querySelectorAll('.wf-chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.wf-chip').forEach(x => x.setAttribute('aria-pressed','false'));
+    c.setAttribute('aria-pressed','true'); tag = c.dataset.tag; apply();
+  }));
+  apply();
+}
+wfInit();
+
 // ── Page title map ──
 const PAGE_TITLES = {
   home:'Effective EduHub',academy:'Academy',teachers:'Teachers',publications:'Publications',
@@ -15876,37 +15995,37 @@ window.addEventListener('unhandledrejection', function(e){
 });
 
 // Pause marquee animations when tab is hidden
-document.addEventListener('visibilitychange', function(){
-  var ps = document.hidden ? 'paused' : 'running';
-  ['navTrack','ecoMarquee'].forEach(function(id){
-    var el = document.getElementById(id);
+document.addEventListener('visibilitychange', () => {
+  const ps = document.hidden ? 'paused' : 'running';
+  ['navTrack','ecoMarquee'].forEach((id) => {
+    const el = document.getElementById(id);
     if(el) el.style.animationPlayState = ps;
   });
 });
 
 // Wrap go() to save last page
-(function(){
-  var _orig = go;
-  go = function(id, back){
-    _orig(id, back);
+(() => {
+  const orig = go;
+  go = (id, back) => {
+    orig(id, back);
     try{ sessionStorage.setItem('eeh_lp', id); }catch(e){}
   };
 })();
 
 // ── SEO: reflect current page in the URL + browser title ──
-(function(){
-  var _orig = go;
-  var BASE_TITLE = 'Effective EduHub — Bangladesh\'s #1 EdTech Platform';
-  go = function(id, back){
-    _orig(id, back);
+(() => {
+  const orig = go;
+  const BASE_TITLE = 'Effective EduHub — Bangladesh\'s #1 EdTech Platform';
+  go = (id, back) => {
+    orig(id, back);
     try{
       // Update browser tab title per page
-      var t = (typeof PAGE_TITLES !== 'undefined' && PAGE_TITLES[id]) ? PAGE_TITLES[id] : '';
+      const t = (typeof PAGE_TITLES !== 'undefined' && PAGE_TITLES[id]) ? PAGE_TITLES[id] : '';
       document.title = (t && id !== 'home') ? (t + ' — Effective EduHub') : BASE_TITLE;
       // Update the address bar without a full reload (skip re-push on popstate-triggered calls)
       if(!back){
-        var newUrl = (id === 'home') ? location.pathname : ('?p=' + encodeURIComponent(id));
-        var current = new URLSearchParams(location.search).get('p') || 'home';
+        const newUrl = (id === 'home') ? location.pathname : ('?p=' + encodeURIComponent(id));
+        const current = new URLSearchParams(location.search).get('p') || 'home';
         if(current !== id){
           history.pushState({page:id}, '', newUrl);
         }
@@ -15914,8 +16033,8 @@ document.addEventListener('visibilitychange', function(){
     }catch(e){}
   };
   // Handle browser Back/Forward buttons
-  window.addEventListener('popstate', function(e){
-    var pid = (e.state && e.state.page) ? e.state.page : (new URLSearchParams(location.search).get('p') || 'home');
+  window.addEventListener('popstate', (e) => {
+    const pid = (e.state && e.state.page) ? e.state.page : (new URLSearchParams(location.search).get('p') || 'home');
     if(document.getElementById('page-'+pid)){
       go(pid, true);
     }
@@ -15923,10 +16042,10 @@ document.addEventListener('visibilitychange', function(){
 })();
 
 // Session storage: restore last visited page
-(function(){
+(() => {
   try{
-    var lp = sessionStorage.getItem('eeh_lp');
-    var urlP = new URLSearchParams(location.search).get('p');
+    const lp = sessionStorage.getItem('eeh_lp');
+    const urlP = new URLSearchParams(location.search).get('p');
     if(urlP && document.getElementById('page-'+urlP)){
       go(urlP, true);
     } else if(!urlP && lp && lp !== 'home' && document.getElementById('page-'+lp)){
@@ -15936,10 +16055,10 @@ document.addEventListener('visibilitychange', function(){
 })();
 
 // Form autosave (learner draft)
-setInterval(function(){
+setInterval(() => {
   try{
-    var n = document.getElementById('l-name');
-    var p = document.getElementById('l-phone');
+    const n = document.getElementById('l-name');
+    const p = document.getElementById('l-phone');
     if((n&&n.value)||(p&&p.value)){
       localStorage.setItem('eeh_draft', JSON.stringify({
         name: n ? n.value : '',
@@ -15951,12 +16070,12 @@ setInterval(function(){
 }, 30000);
 
 // Restore saved draft
-(function(){
+(() => {
   try{
-    var d = JSON.parse(localStorage.getItem('eeh_draft')||'{}');
+    const d = JSON.parse(localStorage.getItem('eeh_draft')||'{}');
     if(d.ts && Date.now()-d.ts < 3600000){
-      var n = document.getElementById('l-name');
-      var p = document.getElementById('l-phone');
+      const n = document.getElementById('l-name');
+      const p = document.getElementById('l-phone');
       if(n && !n.value && d.name)  n.value = d.name;
       if(p && !p.value && d.phone) p.value = d.phone;
     }
@@ -15964,9 +16083,9 @@ setInterval(function(){
 })();
 
 // Update PWA manifest with Effective EduHub brand
-(function(){
+(() => {
   try{
-    var m = {
+    const m = {
       name:'Effective Education Hub',
       short_name:'Effective EduHub',
       description:"Bangladesh's #1 EdTech Platform — Effective Education Hub",
@@ -15984,7 +16103,7 @@ setInterval(function(){
         {name:'Join',url:'./?p=join'}
       ]
     };
-    var el = document.getElementById('pwaManifest');
+    const el = document.getElementById('pwaManifest');
     if(el) el.href = URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/json'}));
   }catch(e){}
 })();
