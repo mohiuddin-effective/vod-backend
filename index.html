@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Effective EduHub">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <meta name="description" content="Effective Education Hub (Effective EduHub) — Bangladesh-এর সেরা শিক্ষা ইকোসিস্টেম। Academy, Teachers, AI Tools, Higher Study, BCS, HSC, SSC ও আরও অনেক কিছু, এক প্ল্যাটফর্মে।">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Effective Education Hub">
@@ -1027,6 +1027,7 @@ footer ul li a:hover{color:var(--gold);}
 }
 .exp-card:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
 .exp-icon{font-size:1.2rem;}
+.exp-info{}
 .exp-name{font-size:.8rem;font-weight:700;color:#fff;}
 .exp-sub{font-size:.66rem;color:rgba(255,255,255,.6);}
 
@@ -3067,7 +3068,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .nac-thumb{width:120px;height:86px;border-radius:var(--r);background:linear-gradient(135deg,var(--deep),var(--lift));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;}
 .nac-cat{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
 .nac-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--text);transition:color .18s;margin-bottom:6px;}
-.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .nac-meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.67rem;color:var(--text3);}
 .nac-meta .nac-author{display:flex;align-items:center;gap:4px;}
 .nac-meta .nac-read{background:var(--deep);border-radius:4px;padding:1px 6px;}
@@ -3361,6 +3362,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .jn-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--indigo));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%;}
 .jn-prog-txt{font-size:.7rem;font-weight:700;color:var(--indigo);white-space:nowrap;}
 /* Steps */
+.jnf-role-wrap{}
 .jn-step{display:none;}
 .jn-step.active{display:block;animation:jnFadeIn .25s ease;}
 @keyframes jnFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -3520,6 +3522,24 @@ textarea.jni{min-height:80px;resize:vertical;}
 .kw-count-block.on{background:var(--amber);color:#fff;}
 .kw-trace-canvas{border:2px dashed var(--border2);border-radius:12px;background:#fff;touch-action:none;width:100%;max-width:320px;display:block;margin:14px auto;}
 .kw-abacus-canvas{background:#FFF8E1;border-radius:14px;touch-action:none;width:100%;max-width:420px;display:block;margin:10px auto;box-shadow:inset 0 0 10px rgba(0,0,0,.08);}
+/* 🎨 Kids Drawing Pad */
+#kwModuleModal.kw-wide .kw-modal-box{max-width:760px;}
+.kw-draw-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;}
+.kw-draw-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;}
+.kw-draw-group label{font-size:.76rem;font-weight:600;color:var(--text2);}
+.kw-swatch{width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.28);cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.kw-swatch:hover{transform:scale(1.12);}
+.kw-swatch.on{box-shadow:0 0 0 3px var(--rose);transform:scale(1.14);}
+.kw-draw-color{width:38px;height:34px;min-width:38px;min-height:34px;padding:0;border:none;background:none;cursor:pointer;}
+.kw-draw-range{width:120px;accent-color:var(--rose);}
+.kw-draw-btn{background:var(--card);border:1.5px solid var(--border2);border-radius:9px;padding:7px 11px;font-size:.78rem;font-weight:600;color:var(--text);cursor:pointer;min-height:38px;}
+.kw-draw-btn:hover{border-color:var(--rose);}
+.kw-draw-btn.on{background:var(--rose);border-color:var(--rose);color:#fff;}
+.kw-draw-canvas{display:block;width:100%;aspect-ratio:4/3;background:#fff;border:2px solid var(--border2);border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 10px rgba(0,0,0,.06);user-select:none;-webkit-user-select:none;}
+.kw-draw-canvas.eraser{cursor:cell;}
+/* Header account menu */
+.hdr-acct-item{display:flex;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:.84rem;font-weight:600;color:var(--text);cursor:pointer;}
+.hdr-acct-item:hover{background:var(--deep);}
 .kw-abacus-total{margin-top:10px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--green);}
 .kw-brain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:14px auto;}
 .kw-brain-tile{aspect-ratio:1;border-radius:10px;background:var(--indigo);display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;user-select:none;transition:transform .15s;}
@@ -3615,13 +3635,13 @@ textarea.jni{min-height:80px;resize:vertical;}
 </head>
 
 <body>
-<a href="#page-home" class="skip-to-main">মূল বিষয়বস্তুতে যান</a>
+<a href="#page-home" class="skip-to-main" onclick="skipToMain(event)">মূল বিষয়বস্তুতে যান</a>
 <!-- SPLASH -->
 <div id="appSplash">
   <div class="splash-logo">Effective EduHub</div>
   <div class="splash-tagline">Effective Education Hub</div>
   <div class="splash-bar"><div class="splash-fill"></div></div>
-  <div class="splash-version">PWA Edition · v14.1</div>
+  <div class="splash-version">PWA Edition · v14.54</div>
 </div>
 <!-- DRAWER BG -->
 <div id="drawerBg" onclick="closeDrawer()"></div>
@@ -3639,6 +3659,7 @@ textarea.jni{min-height:80px;resize:vertical;}
   </div>
   <div class="drawer-section"><span class="drawer-section-lbl">মূল বিভাগ</span>
     <div class="drawer-item dactive" onclick="go('home');closeDrawer()"><span class="drawer-item-ico">🏠</span>হোম</div>
+    <div class="drawer-item" onclick="drawerAuth()"><span class="drawer-item-ico">🔐</span><span id="drawerAuthLabel">লগইন / রেজিস্টার</span></div>
     <div class="drawer-item" onclick="go('academy');closeDrawer()"><span class="drawer-item-ico">🎓</span>Academy</div>
     <div class="drawer-item" onclick="go('kids');closeDrawer()"><span class="drawer-item-ico">🧸</span>Kids & Baby World<span class="drawer-item-badge">নতুন</span></div>
     <div class="drawer-item" onclick="go('teachers');closeDrawer()"><span class="drawer-item-ico">👩‍🏫</span>Teachers</div>
@@ -3887,8 +3908,8 @@ textarea.jni{min-height:80px;resize:vertical;}
         <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--coin);" id="headerCoinBalance">৩৮৫</span>
       </div>
       <button class="ic-btn" onclick="openSearch()" aria-label="খুঁজুন">🔍</button>
-      <div class="cart-rel"><button class="ic-btn" onclick="showToast('কার্ট: '+AppState.getCart().map(i=>i.name).join(', ')||'কার্ট খালি')" aria-label="কার্ট">🛒<div class="cart-dot" id="cartN">0</div></button></div>
-      <button class="btn-login">লগইন</button>
+      <div class="cart-rel"><button class="ic-btn" onclick="showCartSummary()" aria-label="কার্ট">🛒<div class="cart-dot" id="cartN">0</div></button></div>
+      <button type="button" class="btn-login" id="hdrLoginBtn" onclick="hdrAuthClick(event)" aria-haspopup="dialog" aria-expanded="false">লগইন</button>
     </div>
   </div>
 </header>
@@ -4213,7 +4234,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /home -->
 
 <!-- ████ HIGHER STUDY ████ -->
-<div class="page" id="page-higherstudy">
+<div class="page" id="page-higherstudy" role="main">
 
 <!-- HERO -->
 <div class="hs-wing-hero">
@@ -4742,7 +4763,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /higherstudy -->
 
 <!-- ████ BCS PRELIMINARY LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-bcs-prelim">
+<div class="page" id="page-bcs-prelim" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -4809,7 +4830,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /bcs-prelim -->
 
 <!-- ████ BANK JOBS LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-bank-jobs">
+<div class="page" id="page-bank-jobs" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -4876,7 +4897,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /bank-jobs -->
 
 <!-- ████ HSC LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-hsc-prep">
+<div class="page" id="page-hsc-prep" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -4944,7 +4965,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /hsc-prep -->
 
 <!-- ████ SSC LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-ssc-prep">
+<div class="page" id="page-ssc-prep" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -5012,7 +5033,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /ssc-prep -->
 
 <!-- ████ CLASS 8 & JSC LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-class8-jsc">
+<div class="page" id="page-class8-jsc" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -5080,7 +5101,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /class8-jsc -->
 
 <!-- ████ CLASS 7 LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-class7-prep">
+<div class="page" id="page-class7-prep" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -5125,7 +5146,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /class7-prep -->
 
 <!-- ████ CLASS 6 LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-class6-prep">
+<div class="page" id="page-class6-prep" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -5170,7 +5191,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /class6-prep -->
 
 <!-- ████ CLASS 5 & PSC LANDING PAGE (SEO) ████ -->
-<div class="page" id="page-class5-psc">
+<div class="page" id="page-class5-psc" role="main">
 <div class="ex-hero">
   <div class="ex-hero-bg"></div>
   <div class="ex-hero-inner">
@@ -5216,7 +5237,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 
 <!-- ████ GOLD COIN ECONOMY ████ -->
 
-<div class="page" id="page-coins">
+<div class="page" id="page-coins" role="main">
 
 
 <!-- HERO / WALLET -->
@@ -5464,7 +5485,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /coins -->
 <!-- ████ INSTITUTIONAL SYSTEMS ████ -->
 
-<div class="page" id="page-institutional">
+<div class="page" id="page-institutional" role="main">
 <div class="inst-hero">
   <div class="inst-hero-in">
     <div>
@@ -5574,7 +5595,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 
 <!-- ████ CERTIFICATION SYSTEMS ████ -->
 
-<div class="page" id="page-certifications">
+<div class="page" id="page-certifications" role="main">
 
 <!-- ══ HERO ══ -->
 <div class="ex-hero">
@@ -6061,7 +6082,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 
 <!-- ████ COMMUNITY SYSTEMS ████ -->
 
-<div class="page" id="page-community">
+<div class="page" id="page-community" role="main">
 <div class="comm-hero">
   <div style="max-width:1400px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) min(420px,40%);gap:clamp(24px,4vw,60px);align-items:center;">
     <div>
@@ -6209,7 +6230,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 
 <!-- ████ EDUCATIONAL MEDIA ████ -->
 
-<div class="page" id="page-media">
+<div class="page" id="page-media" role="main">
 <div class="media-hero">
   <div style="max-width:1400px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) min(420px,40%);gap:clamp(24px,4vw,60px);align-items:center;">
     <div>
@@ -6275,7 +6296,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /media -->
 <!-- ████ CREATOR ECONOMY ████ -->
 
-<div class="page" id="page-creator">
+<div class="page" id="page-creator" role="main">
 <div class="creator-hero">
   <div style="max-width:1400px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) min(460px,42%);gap:clamp(24px,4vw,64px);align-items:center;">
     <div>
@@ -6373,11 +6394,12 @@ textarea.jni{min-height:80px;resize:vertical;}
   <div class="cl-chip" onclick="go('teachers')">👩‍🏫 Teacher হিসেবে শেখান</div>
 </div>
 </div>
+</div><!-- /platformVision -->
 
 <!-- ████ ACADEMY ████ -->
 
 <!-- ████ KIDS LEARNING WING (Ages 1–10) ████ -->
-<div class="page" id="page-kids">
+<div class="page" id="page-kids" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Kids & Baby World</span></div>
   <section style="padding-top:20px;">
     <div class="wrap">
@@ -6484,6 +6506,13 @@ textarea.jni{min-height:80px;resize:vertical;}
           <p data-i18n="d_worksheets">ট্রেসিং শিট প্রিন্ট করে অফলাইনেও অনুশীলন করুন।</p>
           <div class="kw-star-badge" id="kwStar-worksheets"></div>
         </div>
+        <div class="kw-card kw-pink" data-age="all" onclick="openKidsModule('drawing')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')openKidsModule('drawing')">
+          <div class="kw-badge">Creative</div>
+          <div class="kw-icon">🎨</div>
+          <h3 data-i18n="t_drawing">Drawing Pad</h3>
+          <p data-i18n="d_drawing">রঙ, ব্রাশ ও রাবার দিয়ে ইচ্ছেমতো ছবি আঁকো এবং সেভ করো।</p>
+          <div class="kw-star-badge" id="kwStar-drawing"></div>
+        </div>
       </div>
 
       <div class="kw-parent-bar">
@@ -6558,7 +6587,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div>
 
 <!-- ████ FEED — personalized multi-wing home feed ████ -->
-<div class="page" id="page-feed">
+<div class="page" id="page-feed" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>ফিড</span></div>
   <section style="padding-top:16px;">
     <div class="wrap" style="max-width:640px;">
@@ -6635,15 +6664,15 @@ textarea.jni{min-height:80px;resize:vertical;}
     <div id="fdAuthError" style="display:none;color:var(--red);font-size:.76rem;margin:10px 0;text-align:center;"></div>
 
     <div id="fdLoginForm">
-      <input id="fdLoginEmail" type="email" placeholder="Email" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
-      <input id="fdLoginPass" type="password" placeholder="Password" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);" onkeydown="if(event.key==='Enter')fdLogin()">
+      <input id="fdLoginEmail" type="email" autocomplete="username" placeholder="Email" onkeydown="if(event.key==='Enter')document.getElementById('fdLoginPass').focus()" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
+      <input id="fdLoginPass" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);" onkeydown="if(event.key==='Enter')fdLogin()">
       <button class="btn-gold" style="width:100%;margin-top:14px;" onclick="fdLogin()" id="fdLoginBtn">লগইন করুন</button>
     </div>
 
     <div id="fdRegisterForm" style="display:none;">
-      <input id="fdRegName" type="text" placeholder="নাম" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
-      <input id="fdRegEmail" type="email" placeholder="Email" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
-      <input id="fdRegPass" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);" onkeydown="if(event.key==='Enter')fdRegister()">
+      <input id="fdRegName" type="text" autocomplete="name" placeholder="নাম" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
+      <input id="fdRegEmail" type="email" autocomplete="email" placeholder="Email" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
+      <input id="fdRegPass" type="password" autocomplete="new-password" placeholder="Password (কমপক্ষে ৬ অক্ষর)" style="width:100%;padding:10px 13px;margin-top:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);" onkeydown="if(event.key==='Enter')fdRegister()">
       <button class="btn-teal" style="width:100%;margin-top:14px;" onclick="fdRegister()" id="fdRegBtn">অ্যাকাউন্ট তৈরি করুন</button>
     </div>
   </div>
@@ -6683,11 +6712,12 @@ textarea.jni{min-height:80px;resize:vertical;}
     <input id="qrNameInput" type="text" placeholder="আপনার নাম" style="width:100%;padding:11px 13px;margin-bottom:10px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);">
     <input id="qrContactInput" type="text" placeholder="ফোন নম্বর অথবা Email" style="width:100%;padding:11px 13px;margin-bottom:14px;border:1.5px solid var(--border2);border-radius:8px;font-size:.85rem;background:var(--void);color:var(--text);" onkeydown="if(event.key==='Enter')qrSubmit()">
     <button class="btn-gold" style="width:100%;" onclick="qrSubmit()" id="qrSubmitBtn">শুরু করুন 🚀</button>
+    <button class="btn-outline btn-sm" style="width:100%;margin-top:8px;" onclick="qrSkip();openFeedAuth()">আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন</button>
     <button class="btn-outline btn-sm" style="width:100%;margin-top:8px;" onclick="qrSkip()">এখন না, পরে করবো</button>
   </div>
 </div>
 
-<div class="page" id="page-academy">
+<div class="page" id="page-academy" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Academy</span></div>
   <div class="subpage-hero hs-academy">
     <div class="hs-inner">
@@ -6872,7 +6902,7 @@ textarea.jni{min-height:80px;resize:vertical;}
     </div>
   </section>
 
-
+  <div class="fr-bar"><div class="fr-inner"><span class="fr-lbl">ক্যাটাগরি:</span>
     <div class="fpill on" onclick="fp(this)">সব</div>
     <div class="fpill" onclick="fp(this)">🏛️ BCS</div><div class="fpill" onclick="fp(this)">🏫 SSC</div>
     <div class="fpill" onclick="fp(this)">📖 HSC</div><div class="fpill" onclick="fp(this)">🏦 ব্যাংক জব</div>
@@ -6940,7 +6970,7 @@ textarea.jni{min-height:80px;resize:vertical;}
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.5rem;">🔥</span><div><div style="font-weight:700;font-size:.88rem;">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.7rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:20px;">
               <div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.66rem;color:var(--text3);">পয়েন্ট</div></div>
@@ -7016,10 +7046,11 @@ textarea.jni{min-height:80px;resize:vertical;}
   <div class="cl-chip" onclick="go('teachers')">👩‍🏫 নিজেও শেখান, আয় করুন</div>
   <div class="cl-chip" onclick="go('ai')">🤖 AI Tutor দিয়ে পড়ুন</div>
 </div>
+</div><!-- /page-academy -->
 <!-- /academy -->
 <!-- ████ TEACHERS ████ -->
 
-<div class="page" id="page-teachers">
+<div class="page" id="page-teachers" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Teachers</span></div>
   <div class="subpage-hero hs-teachers">
     <div class="hs-inner">
@@ -7142,7 +7173,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /teachers -->
 <!-- ████ PUBLICATIONS ████ -->
 
-<div class="page" id="page-publications">
+<div class="page" id="page-publications" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Publications</span></div>
   <div class="subpage-hero hs-pub">
     <div class="hs-inner">
@@ -7249,7 +7280,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /publications -->
 <!-- ████ MART ████ -->
 
-<div class="page" id="page-mart">
+<div class="page" id="page-mart" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Mart</span></div>
   <div class="subpage-hero hs-mart">
     <div class="hs-inner">
@@ -7390,7 +7421,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /mart -->
 <!-- ████ BLOG ████ -->
 
-<div class="page" id="page-blog">
+<div class="page" id="page-blog" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Blogs</span></div>
   <div class="subpage-hero hs-blog">
     <div class="hs-inner">
@@ -7460,7 +7491,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /blog -->
 <!-- ████ AI PAGE ████ -->
 
-<div class="page" id="page-ai">
+<div class="page" id="page-ai" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective AI</span></div>
   <div class="subpage-hero hs-ai">
     <div class="hs-inner">
@@ -7550,7 +7581,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /ai -->
 <!-- ████ RESEARCH PAGE ████ -->
 
-<div class="page" id="page-research">
+<div class="page" id="page-research" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Research</span></div>
   <div class="subpage-hero hs-research">
     <div class="hs-inner">
@@ -7603,7 +7634,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /research -->
 <!-- ████ TUITION HUB PAGE ████ -->
 
-<div class="page" id="page-tuition">
+<div class="page" id="page-tuition" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Tuition Hub</span></div>
   <div class="subpage-hero hs-tuition">
     <div class="hs-inner">
@@ -7742,7 +7773,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 <div class="tuh-modal" id="tuhModal" onclick="if(event.target===this)tuhCloseModal()"><div class="tuh-box"><button class="tuh-x" onclick="tuhCloseModal()" aria-label="Close">×</button><div id="tuhModalBody"></div></div></div>
 <!-- ████ CAREERS PAGE ████ -->
 
-<div class="page" id="page-careers">
+<div class="page" id="page-careers" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective Careers</span></div>
   <div class="subpage-hero hs-careers">
     <div class="hs-inner">
@@ -7864,7 +7895,7 @@ textarea.jni{min-height:80px;resize:vertical;}
 </div><!-- /careers -->
 
 <!-- ████ EFFECTIVE NEWS ████ -->
-<div class="page" id="page-news">
+<div class="page" id="page-news" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Effective News</span></div>
 
   <!-- HERO -->
@@ -8061,7 +8092,6 @@ textarea.jni{min-height:80px;resize:vertical;}
     </div>
   </div>
 
-  </div><!-- /main content area -->
 
   <!-- ══════════════════════════════════════════════════
        SECTION 2: MULTIMEDIA HUB — News TV · Podcasts · Docs
@@ -8520,6 +8550,15 @@ textarea.jni{min-height:80px;resize:vertical;}
     </div>
   </section>
 
+<div class="cross-link-bar">
+  <span class="cl-label">News থেকে →</span>
+  <div class="cl-chip" onclick="go('blog')">✍ ব্লগ পড়ুন</div>
+  <div class="cl-chip" onclick="go('research')">🔬 গবেষণা দেখুন</div>
+  <div class="cl-chip" onclick="go('community')">👥 আলোচনায় যোগ দিন</div>
+  <div class="cl-chip" onclick="go('academy')">🎓 সম্পর্কিত কোর্স</div>
+</div>
+</div><!-- /page-news -->
+
   <!-- Article Reader Modal -->
   <!-- Share Modal -->
   <!-- ═══ Universal Post Composer (single instance, reusable across all wings) ═══ -->
@@ -8690,15 +8729,8 @@ textarea.jni{min-height:80px;resize:vertical;}
 <!-- /news -->
 
 
-<div class="cross-link-bar">
-  <span class="cl-label">News থেকে →</span>
-  <div class="cl-chip" onclick="go('blog')">✍ ব্লগ পড়ুন</div>
-  <div class="cl-chip" onclick="go('research')">🔬 গবেষণা দেখুন</div>
-  <div class="cl-chip" onclick="go('community')">👥 আলোচনায় যোগ দিন</div>
-  <div class="cl-chip" onclick="go('academy')">🎓 সম্পর্কিত কোর্স</div>
-</div>
 <!-- ████ TECHNICAL BLUEPRINT ████ -->
-<div class="page" id="page-blueprint">
+<div class="page" id="page-blueprint" role="main">
 <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Technical Blueprint</span></div>
 
 <!-- ── HERO ── -->
@@ -9157,9 +9189,6 @@ app = <span class="bp-fn">FastAPI</span>()
   </div>
 </section>
 
-</div><!-- /page-blueprint -->
-
-
 <div class="cross-link-bar">
   <span class="cl-label">Blueprint থেকে →</span>
   <div class="cl-chip" onclick="go('careers')">💼 Tech Jobs</div>
@@ -9167,11 +9196,11 @@ app = <span class="bp-fn">FastAPI</span>()
   <div class="cl-chip" onclick="go('creator')">🎨 কোর্স তৈরি করুন</div>
   <div class="cl-chip" onclick="go('join')">✦ Developer হিসেবে যোগ দিন</div>
 </div>
-<!-- /page-blueprint -->
+</div><!-- /page-blueprint -->
 <!-- ████████████████████████████████████████████████
      JOIN — UNIFIED IDENTITY & REGISTRATION SYSTEM
 ████████████████████████████████████████████████ -->
-<div class="page" id="page-join">
+<div class="page" id="page-join" role="main">
 <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Join Effective EduHub</span></div>
 
 <!-- ══ HERO ══ -->
@@ -9682,7 +9711,7 @@ app = <span class="bp-fn">FastAPI</span>()
 </div><!-- /page-join -->
 
 
-<div class="page" id="page-dashboard">
+<div class="page" id="page-dashboard" role="main">
   <div class="breadcrumb"><a onclick="go('home')">হোম</a><span>›</span><span>Dashboard Hub</span></div>
   <div style="background:linear-gradient(120deg,var(--void),#EEF4FF,#E4ECFF);padding:48px 52px;border-bottom:1px solid var(--border);">
     <div style="max-width:1400px;margin:0 auto;">
@@ -9717,7 +9746,7 @@ app = <span class="bp-fn">FastAPI</span>()
             <div class="dn-item"><span class="di-icon">📓</span>নোটস ও বুকমার্ক</div>
             <div class="dn-item"><span class="di-icon">🤖</span>AI Tutor</div>
             <div class="dn-item"><span class="di-icon">🎮</span>Leaderboard #১২</div>
-            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),'dsh-std-coins')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
+            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),\'dsh-std-coins\')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
             <div class="dn-item"><span class="di-icon">📦</span>অর্ডার হিস্ট্রি</div>
             <div class="dn-item"><span class="di-icon">💼</span>Career টুলস</div>
             <div class="dn-item"><span class="di-icon">💳</span>পেমেন্ট</div>
@@ -9725,7 +9754,7 @@ app = <span class="bp-fn">FastAPI</span>()
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.6rem;">🔥</span><div><div style="font-weight:700;font-size:.9rem;color:var(--text);">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.72rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:22px;"><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.68rem;color:var(--text3);">পয়েন্ট</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">#১২</div><div style="font-size:.68rem;color:var(--text3);">র‌্যাংক</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--green);">৳৫০</div><div style="font-size:.68rem;color:var(--text3);">ডিসকাউন্ট</div></div></div>
           </div>
@@ -10282,6 +10311,7 @@ const KIDS_I18N = {
     t_abacus:'Abacus & Mental Math', d_abacus:'ডিজিটাল অ্যাবাকাস বিডস দিয়ে দ্রুত গণনা শেখা।',
     t_brain:'Brain Games & Logic', d_brain:'মেমোরি ম্যাচিং গেম দিয়ে স্মৃতিশক্তি ও লজিক চর্চা।',
     t_worksheets:'Printable Worksheets', d_worksheets:'ট্রেসিং শিট প্রিন্ট করে অফলাইনেও অনুশীলন করুন।',
+    t_drawing:'আঁকার প্যাড (Drawing Pad)', d_drawing:'রঙ, ব্রাশ ও রাবার দিয়ে ইচ্ছেমতো ছবি আঁকো এবং সেভ করো।',
     parent_title:'🔒 Parent & Guardian Zone', parent_desc:'স্ক্রিন টাইম সেট করুন এবং বাচ্চার অগ্রগতির রিপোর্ট দেখুন।'
   },
   en: {
@@ -10300,6 +10330,7 @@ const KIDS_I18N = {
     t_abacus:'Abacus & Mental Math', d_abacus:'Learn rapid calculation with a digital abacus bead frame.',
     t_brain:'Brain Games & Logic', d_brain:'Memory matching games to build memory and logic skills.',
     t_worksheets:'Printable Worksheets', d_worksheets:'Print tracing sheets to practice offline too.',
+    t_drawing:'Drawing Pad', d_drawing:'Draw and colour freely with brushes and an eraser — then save your artwork.',
     parent_title:'🔒 Parent & Guardian Zone', parent_desc:'Set screen time limits and view your child\'s progress report.'
   },
   ar: {
@@ -10318,6 +10349,7 @@ const KIDS_I18N = {
     t_abacus:'العداد الذهني (Abacus)', d_abacus:'تعلم الحساب السريع باستخدام إطار خرز رقمي.',
     t_brain:'ألعاب العقل والمنطق', d_brain:'ألعاب مطابقة الذاكرة لتقوية الذاكرة والمنطق.',
     t_worksheets:'أوراق عمل للطباعة', d_worksheets:'اطبع أوراق التتبع للتدرب دون اتصال أيضاً.',
+    t_drawing:'لوحة الرسم', d_drawing:'ارسم ولوّن بحرية بالفرشاة والممحاة ثم احفظ رسمتك.',
     parent_title:'🔒 منطقة الوالدين', parent_desc:'حدد وقت الشاشة اليومي وتابع تقرير تقدم طفلك.'
   }
 };
@@ -10401,13 +10433,16 @@ function openKidsModule(id){
   const modal = document.getElementById('kwModuleModal');
   const body = document.getElementById('kwModalBody');
   if(!modal||!body) return;
+  kwDraw = null;
+  modal.classList.toggle('kw-wide', id==='drawing');
   body.innerHTML = kwModuleTemplates[id] ? kwModuleTemplates[id]() : kwComingSoon(id);
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 function closeKidsModule(){
   const modal = document.getElementById('kwModuleModal');
-  if(modal) modal.classList.remove('open');
+  if(modal){ modal.classList.remove('open'); modal.classList.remove('kw-wide'); }
+  kwDraw = null;
   document.body.style.overflow = '';
   try{ speechSynthesis.cancel(); }catch(e){}
 }
@@ -10458,7 +10493,8 @@ const kwModuleNames = {
   phonics:'Phonics & Pronunciation', tracing:'Alphabet & Tracing', cvc:'CVC & Sight Words',
   math:'Numbers & Math Fun', sensory:'Colors & Sensory', science:'General Science & World',
   rhymes:'Animated Rhymes', ethics:'আরবি বর্ণমালা, Ethics & Dua',
-  abacus:'Abacus & Mental Math', brain:'Brain Games & Logic', worksheets:'Printable Worksheets'
+  abacus:'Abacus & Mental Math', brain:'Brain Games & Logic', worksheets:'Printable Worksheets',
+  drawing:'Drawing Pad'
 };
 
 function kwComingSoon(id){
@@ -10550,6 +10586,36 @@ const kwModuleTemplates = {
       <div class="kw-brain-grid" id="kwBrainGrid"></div>
       <div id="kwBrainResult" style="margin-top:10px;text-align:center;font-size:.85rem;font-weight:600;color:var(--indigo);"></div>`;
   },
+  drawing: function(){
+    setTimeout(kwInitDrawingPad, 40);
+    const colors = ['#E53935','#FB8C00','#FDD835','#43A047','#1E88E5','#8E24AA','#EC407A','#6D4C41','#00ACC1','#000000'];
+    const sw = colors.map((c,i)=>`<button type="button" class="kw-swatch${i===0?' on':''}" style="background:${c}" data-color="${c}" aria-label="রঙ ${c}" onclick="kwDrawPickColor('${c}')"></button>`).join('');
+    return `
+      <h3 id="kwModalTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:8px;">🎨 আঁকার প্যাড</h3>
+      <p style="font-family:'Noto Serif Bengali',serif;font-size:.82rem;color:var(--text2);margin-bottom:10px;">রঙ বেছে নাও, ব্রাশের মাপ ঠিক করো আর ইচ্ছেমতো ছবি আঁকো!</p>
+      <div class="kw-draw-bar">
+        <div class="kw-draw-group" role="group" aria-label="রঙ বাছাই">
+          ${sw}
+          <input type="color" id="kwDrawColor" class="kw-draw-color" value="#E53935" aria-label="নিজের পছন্দের রঙ" oninput="kwDrawPickColor(this.value)">
+        </div>
+        <div class="kw-draw-group">
+          <label for="kwDrawSize">ব্রাশ</label>
+          <input type="range" id="kwDrawSize" class="kw-draw-range" min="4" max="64" value="12" oninput="kwDrawSetSize(this.value)">
+          <span id="kwDrawSizeVal" style="font-size:.74rem;color:var(--text3);min-width:30px;">12</span>
+        </div>
+        <div class="kw-draw-group">
+          <button type="button" class="kw-draw-btn on" id="kwDrawBrushBtn" onclick="kwDrawTool('brush')">🖌️ ব্রাশ</button>
+          <button type="button" class="kw-draw-btn" id="kwDrawEraserBtn" onclick="kwDrawTool('eraser')">🧽 রাবার</button>
+          <button type="button" class="kw-draw-btn" onclick="kwDrawUndo()">↩️ আনডু</button>
+          <button type="button" class="kw-draw-btn" onclick="kwDrawClear()">🗑️ মুছুন</button>
+        </div>
+      </div>
+      <canvas id="kwDrawCanvas" class="kw-draw-canvas" width="960" height="720" role="img" aria-label="আঁকার ক্যানভাস"></canvas>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+        <button type="button" class="btn-outline btn-sm" onclick="kwDrawSave()">💾 ছবি সেভ করো</button>
+        <button type="button" class="btn-teal btn-sm" onclick="kwDrawDone()">✓ সম্পন্ন হয়েছে</button>
+      </div>`;
+  },
   worksheets: function(){
     return `
       <h3 id="kwModalTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:8px;">📝 প্রিন্টযোগ্য ওয়ার্কশিট</h3>
@@ -10620,43 +10686,194 @@ function kwToggleBlock(el, n){
   }
 }
 
-let kwDrawing = false;
+function kwTraceGuide(ctx, canvas){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.font = '180px Georgia';
+  ctx.fillStyle = 'rgba(192,48,106,.12)';
+  ctx.fillText('A', 55, 200);
+  // NOTE: canvas can't resolve CSS variables, so the real rose colour is used here
+  ctx.strokeStyle = '#C0306A';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+}
 function kwInitTraceCanvas(){
   const canvas = document.getElementById('kwTraceCanvas');
   if(!canvas || canvas.dataset.init) return;
   canvas.dataset.init = '1';
   const ctx = canvas.getContext('2d');
-  ctx.strokeStyle = 'rgba(192,48,106,.15)';
-  ctx.font = '180px Georgia';
-  ctx.fillStyle = 'rgba(192,48,106,.12)';
-  ctx.fillText('A', 55, 200);
-  ctx.strokeStyle = 'var(--rose)';
-  ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
-
-  function pos(e){
+  kwTraceGuide(ctx, canvas);
+  let drawing = false, pid = null;
+  const pos = e => {
     const r = canvas.getBoundingClientRect();
-    const p = e.touches ? e.touches[0] : e;
-    return { x: (p.clientX - r.left) * (canvas.width/r.width), y: (p.clientY - r.top) * (canvas.height/r.height) };
-  }
-  function start(e){ kwDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }
-  function move(e){ if(!kwDrawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }
-  function end(){ kwDrawing = false; }
-
-  canvas.addEventListener('mousedown', start);
-  canvas.addEventListener('mousemove', move);
-  window.addEventListener('mouseup', end);
-  canvas.addEventListener('touchstart', start, {passive:false});
-  canvas.addEventListener('touchmove', move, {passive:false});
-  canvas.addEventListener('touchend', end);
+    return { x:(e.clientX - r.left) * (canvas.width/r.width), y:(e.clientY - r.top) * (canvas.height/r.height) };
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    drawing = true; pid = e.pointerId;
+    try{ canvas.setPointerCapture(pid); }catch(_){}
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x+0.01, p.y); ctx.stroke();
+    e.preventDefault();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if(!drawing || e.pointerId!==pid) return;
+    const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault();
+  });
+  const end = e => { if(e.pointerId===pid){ drawing = false; pid = null; } };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
 }
 function kwClearTrace(){
   const canvas = document.getElementById('kwTraceCanvas');
   if(!canvas) return;
-  canvas.dataset.init = '';
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  kwInitTraceCanvas();
+  kwTraceGuide(canvas.getContext('2d'), canvas); // redraw guide only — listeners stay attached once
+}
+
+
+// ══════════════════════════════════════════════════════
+// 🎨 Kids Drawing Pad — strokes are kept as vectors (crisp redraw, unlimited
+// undo, clear-then-undo), drawn with Pointer Events so mouse, touch and
+// stylus all work the same way. Export is a plain PNG download.
+// ══════════════════════════════════════════════════════
+const KW_DRAW_W = 960, KW_DRAW_H = 720;
+let kwDraw = null;
+function kwInitDrawingPad(){
+  const canvas = document.getElementById('kwDrawCanvas');
+  if(!canvas) return;
+  kwDraw = { canvas, ctx:canvas.getContext('2d'), strokes:[], backup:null, color:'#E53935', size:12, eraser:false, cur:null, pid:null, awarded:false };
+  kwDrawRepaint();
+  canvas.addEventListener('pointerdown', kwDrawDown);
+  canvas.addEventListener('pointermove', kwDrawMove);
+  canvas.addEventListener('pointerup', kwDrawUp);
+  canvas.addEventListener('pointercancel', kwDrawUp);
+  canvas.addEventListener('contextmenu', e=>e.preventDefault());
+}
+function kwDrawStyle(ctx, s){
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = s.size;
+  ctx.strokeStyle = s.eraser ? '#ffffff' : s.color;
+  ctx.fillStyle = ctx.strokeStyle;
+}
+function kwDrawMid(a,b){ return { x:(a.x+b.x)/2, y:(a.y+b.y)/2 }; }
+function kwDrawFull(ctx, s){
+  const p = s.pts; if(!p.length) return;
+  kwDrawStyle(ctx, s);
+  if(p.length===1){ ctx.beginPath(); ctx.arc(p[0].x, p[0].y, s.size/2, 0, Math.PI*2); ctx.fill(); return; }
+  ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
+  for(let i=1;i<p.length-1;i++){ const m = kwDrawMid(p[i], p[i+1]); ctx.quadraticCurveTo(p[i].x, p[i].y, m.x, m.y); }
+  ctx.lineTo(p[p.length-1].x, p[p.length-1].y);
+  ctx.stroke();
+}
+// live drawing: same curve maths as kwDrawFull, one segment at a time
+function kwDrawLive(ctx, s){
+  const p = s.pts, n = p.length;
+  kwDrawStyle(ctx, s);
+  if(n===1){ ctx.beginPath(); ctx.arc(p[0].x, p[0].y, s.size/2, 0, Math.PI*2); ctx.fill(); }
+  else if(n>=3){
+    const a = n===3 ? p[0] : kwDrawMid(p[n-3], p[n-2]);
+    const m = kwDrawMid(p[n-2], p[n-1]);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(p[n-2].x, p[n-2].y, m.x, m.y); ctx.stroke();
+  }
+}
+function kwDrawFinish(ctx, s){
+  const p = s.pts, n = p.length; if(n<2) return;
+  kwDrawStyle(ctx, s);
+  const a = n===2 ? p[0] : kwDrawMid(p[n-2], p[n-1]);
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(p[n-1].x, p[n-1].y); ctx.stroke();
+}
+function kwDrawRepaint(){
+  if(!kwDraw) return;
+  const { ctx } = kwDraw;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, KW_DRAW_W, KW_DRAW_H);
+  kwDraw.strokes.forEach(s => kwDrawFull(ctx, s));
+}
+function kwDrawPos(e){
+  const r = kwDraw.canvas.getBoundingClientRect();
+  return { x:(e.clientX - r.left) * (KW_DRAW_W / r.width), y:(e.clientY - r.top) * (KW_DRAW_H / r.height) };
+}
+function kwDrawDown(e){
+  if(!kwDraw || kwDraw.pid!==null) return;
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  kwDraw.pid = e.pointerId;
+  try{ kwDraw.canvas.setPointerCapture(e.pointerId); }catch(_){}
+  kwDraw.backup = null;
+  const s = { color:kwDraw.color, size:kwDraw.size, eraser:kwDraw.eraser, pts:[kwDrawPos(e)] };
+  kwDraw.cur = s; kwDraw.strokes.push(s);
+  kwDrawLive(kwDraw.ctx, s);
+  e.preventDefault();
+}
+function kwDrawMove(e){
+  if(!kwDraw || kwDraw.pid!==e.pointerId || !kwDraw.cur) return;
+  const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+  evs.forEach(ev=>{
+    const p = kwDrawPos(ev), last = kwDraw.cur.pts[kwDraw.cur.pts.length-1];
+    if(Math.abs(p.x-last.x) + Math.abs(p.y-last.y) < 1.5) return; // skip jitter
+    kwDraw.cur.pts.push(p);
+    kwDrawLive(kwDraw.ctx, kwDraw.cur);
+  });
+  e.preventDefault();
+}
+function kwDrawUp(e){
+  if(!kwDraw || kwDraw.pid!==e.pointerId) return;
+  if(kwDraw.cur) kwDrawFinish(kwDraw.ctx, kwDraw.cur);
+  kwDraw.cur = null; kwDraw.pid = null;
+}
+function kwDrawPickColor(c){
+  if(!kwDraw) return;
+  kwDraw.color = c;
+  const inp = document.getElementById('kwDrawColor'); if(inp) inp.value = c;
+  document.querySelectorAll('.kw-swatch').forEach(b=>b.classList.toggle('on', b.dataset.color.toLowerCase()===String(c).toLowerCase()));
+  kwDrawTool('brush');
+}
+function kwDrawSetSize(v){
+  if(!kwDraw) return;
+  kwDraw.size = Math.max(2, Number(v)||12);
+  const el = document.getElementById('kwDrawSizeVal'); if(el) el.textContent = String(kwDraw.size);
+}
+function kwDrawTool(t){
+  if(!kwDraw) return;
+  kwDraw.eraser = (t==='eraser');
+  const b = document.getElementById('kwDrawBrushBtn'), r = document.getElementById('kwDrawEraserBtn');
+  if(b) b.classList.toggle('on', !kwDraw.eraser);
+  if(r) r.classList.toggle('on', kwDraw.eraser);
+  kwDraw.canvas.classList.toggle('eraser', kwDraw.eraser);
+}
+function kwDrawUndo(){
+  if(!kwDraw) return;
+  if(kwDraw.strokes.length){ kwDraw.strokes.pop(); }
+  else if(kwDraw.backup){ kwDraw.strokes = kwDraw.backup; kwDraw.backup = null; }
+  else return;
+  kwDrawRepaint();
+}
+function kwDrawClear(){
+  if(!kwDraw || !kwDraw.strokes.length) return;
+  kwDraw.backup = kwDraw.strokes; kwDraw.strokes = [];
+  kwDrawRepaint();
+  showToast('🗑️ ক্যানভাস মুছে গেছে — ভুল হলে ↩️ আনডু চাপো');
+}
+function kwDrawAward(){
+  if(!kwDraw || kwDraw.awarded || !kwDraw.strokes.length) return false;
+  kwDraw.awarded = true;
+  kidsMarkDone('drawing', 'Drawing Pad');
+  return true;
+}
+function kwDrawSave(){
+  if(!kwDraw) return;
+  if(!kwDraw.strokes.length){ showToast('আগে কিছু আঁকো, তারপর সেভ করো 🎨'); return; }
+  kwDraw.canvas.toBlob(blob=>{
+    if(!blob){ showToast('ছবি সেভ করা যায়নি, আবার চেষ্টা করো'); return; }
+    const url = URL.createObjectURL(blob), a = document.createElement('a'), t = new Date(), z = n=>String(n).padStart(2,'0');
+    a.href = url;
+    a.download = `effective-kids-drawing-${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    if(!kwDrawAward()) showToast('💾 ছবি সেভ হয়েছে!');
+  }, 'image/png');
+}
+function kwDrawDone(){
+  if(!kwDraw) return;
+  if(!kwDraw.strokes.length){ showToast('আগে কিছু আঁকো 🎨'); return; }
+  if(!kwDrawAward()) showToast('✅ এই ছবির স্টার তুমি আগেই পেয়েছো!');
 }
 
 // ── 🧮 Abacus (Soroban-style, 4 rods: place values 1000/100/10/1) ──
@@ -10753,9 +10970,8 @@ function kwInitAbacus(){
   kwDrawAbacus();
 }
 function kwResetAbacus(){
-  const canvas = document.getElementById('kwAbacusCanvas');
-  if(canvas) canvas.dataset.init='';
-  kwInitAbacus();
+  kwAbacusRods = Array.from({length:4},()=>({upper:false,lower:0}));
+  kwDrawAbacus();
 }
 
 // ── 🧠 Brain Game — emoji memory match (4x4, 8 pairs) ──
@@ -10811,9 +11027,10 @@ function fdToken(){ return localStorage.getItem(FEED_TOKEN_KEY); }
 async function fdApiFetch(path, opts={}){
   const base = window.VOD_API_BASE || '';
   const token = fdToken();
+  const useAuth = token && !String(token).startsWith('local.');
   const res = await fetch(base + path, {
     ...opts,
-    headers: {'Content-Type':'application/json', ...(token?{'Authorization':'Bearer '+token}:{}), ...(opts.headers||{})}
+    headers: {'Content-Type':'application/json', ...(useAuth?{'Authorization':'Bearer '+token}:{}), ...(opts.headers||{})}
   });
   if(res.status===401){
     localStorage.removeItem(FEED_TOKEN_KEY);
@@ -10826,6 +11043,7 @@ async function fdApiFetch(path, opts={}){
 }
 
 function fdUpdateAuthUI(){
+  hdrUpdateAuthBtn();
   const authBtn = document.getElementById('fdAuthBtn');
   const prefBtn = document.getElementById('fdPrefBtn');
   const subtext = document.getElementById('fdSubtext');
@@ -10851,8 +11069,10 @@ function fdUpdateAuthUI(){
 }
 
 function openFeedAuth(){
+  fdSwitchAuthTab('login'); // always reopen on the login tab
   document.getElementById('fdAuthModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  setTimeout(()=>{ const f = document.getElementById('fdLoginEmail'); if(f && f.offsetParent) f.focus(); }, 60);
 }
 function closeFeedAuth(){
   document.getElementById('fdAuthModal').classList.remove('open');
@@ -10875,12 +11095,15 @@ async function fdLogin(){
   if(!email||!pass){ errEl.textContent='Email ও Password দিন'; errEl.style.display='block'; return; }
   btn.disabled=true; btn.textContent='অপেক্ষা করুন…';
   try{
-    const data = await fdApiFetch('/auth/login', {method:'POST', body:JSON.stringify({email,password:pass})});
+    const data = await fdTry(()=>fdApiFetch('/auth/login', {method:'POST', body:JSON.stringify({email,password:pass})}),
+                             ()=>fdLocalLogin(email, pass));
     localStorage.setItem(FEED_TOKEN_KEY, data.token);
     localStorage.setItem(FEED_NAME_KEY, (data.user&&data.user.name)||'তুমি');
     await fdSyncLocalInterests();
     closeFeedAuth();
     fdUpdateAuthUI();
+    document.getElementById('fdLoginPass').value = '';
+    showToast('✅ স্বাগতম, ' + (localStorage.getItem(FEED_NAME_KEY) || '') + '!');
     initFeedPage(); // reload with personalization now that we're logged in
   } catch(err){
     const msgs = {invalid_credentials:'ভুল Email অথবা Password'};
@@ -10894,6 +11117,7 @@ async function fdLogin(){
 // the local copy — this is what makes ecoToggleInterest's "সব ডিভাইসে সিঙ্ক
 // হবে" promise actually true.
 async function fdSyncLocalInterests(){
+  if(fdLocalMode() || String(fdToken()).startsWith('local.')) return; // local session: nothing to sync with
   let local = [];
   try{ local = JSON.parse(localStorage.getItem('eeh_local_interests')||'[]'); }catch(e){}
   if(!local.length) return;
@@ -10914,18 +11138,21 @@ async function fdRegister(){
   if(!name||!email||pass.length<6){ errEl.textContent='নাম, Email ও কমপক্ষে ৬ অক্ষরের Password দিন'; errEl.style.display='block'; return; }
   btn.disabled=true; btn.textContent='তৈরি হচ্ছে…';
   try{
-    await fdApiFetch('/auth/register', {method:'POST', body:JSON.stringify({name,email,password:pass,role:'student'})});
-    // auto-login right after registering
-    const data = await fdApiFetch('/auth/login', {method:'POST', body:JSON.stringify({email,password:pass})});
+    const data = await fdTry(async ()=>{
+      await fdApiFetch('/auth/register', {method:'POST', body:JSON.stringify({name,email,password:pass,role:'student'})});
+      // auto-login right after registering
+      return fdApiFetch('/auth/login', {method:'POST', body:JSON.stringify({email,password:pass})});
+    }, async ()=>{ await fdLocalRegister(name, email, pass); return fdLocalLogin(email, pass); });
     localStorage.setItem(FEED_TOKEN_KEY, data.token);
     localStorage.setItem(FEED_NAME_KEY, (data.user&&data.user.name)||name);
     await fdSyncLocalInterests();
     closeFeedAuth();
     fdUpdateAuthUI();
+    document.getElementById('fdRegPass').value = '';
     showToast('স্বাগতম! এখন আপনার আগ্রহ সেট করে ফিড পার্সোনালাইজ করুন');
     initFeedPage();
   } catch(err){
-    const msgs = {email_already_registered:'এই Email দিয়ে আগেই অ্যাকাউন্ট আছে — লগইন করুন'};
+    const msgs = {email_already_registered:'এই Email দিয়ে আগেই অ্যাকাউন্ট আছে — লগইন করুন', invalid_email:'সঠিক Email দিন'};
     errEl.textContent = msgs[err.message] || 'রেজিস্ট্রেশন ব্যর্থ হয়েছে';
     errEl.style.display='block';
   } finally { btn.disabled=false; btn.textContent='অ্যাকাউন্ট তৈরি করুন'; }
@@ -10937,6 +11164,127 @@ function fdLogout(){
   fdUpdateAuthUI();
   initFeedPage();
 }
+
+// ══════════════════════════════════════════════════════
+// 🔐 Local account mode — used ONLY when no backend is configured
+// (window.VOD_API_BASE empty). Accounts live in this browser's localStorage
+// with a salted SHA-256 hash (never the plain password). It's a convenience
+// for demos / offline use, not server-grade security. Set VOD_API_BASE at
+// the top of the script and the real /auth/* API is used instead.
+// ══════════════════════════════════════════════════════
+const FD_LOCAL_USERS_KEY = 'eeh_local_users';
+function fdLocalMode(){ return !window.VOD_API_BASE; }
+// Server first; only if the server can't be reached at all (offline / sleeping host → fetch TypeError)
+// fall back to this device's local accounts. Real server answers (wrong password etc.) are never bypassed.
+async function fdTry(remote, local){
+  if(fdLocalMode()) return local();
+  try{ return await remote(); }
+  catch(e){ if(e instanceof TypeError) return local(); throw e; }
+}
+function fdLocalUsers(){ try{ return JSON.parse(localStorage.getItem(FD_LOCAL_USERS_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function fdLocalHex(buf){ return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function fdLocalRand(n){
+  const a = new Uint8Array(n);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_,i)=>{ a[i] = Math.floor(Math.random()*256); });
+  return fdLocalHex(a);
+}
+async function fdLocalHash(pass, salt){
+  const bytes = new TextEncoder().encode(salt + ':' + pass);
+  if(window.crypto && crypto.subtle) return fdLocalHex(await crypto.subtle.digest('SHA-256', bytes));
+  let h = 5381; bytes.forEach(b=>{ h = ((h<<5) + h + b) >>> 0; }); // weak fallback (insecure origins only)
+  return 'x' + h.toString(16);
+}
+async function fdLocalRegister(name, email, pass){
+  email = String(email).trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('invalid_email');
+  const users = fdLocalUsers();
+  if(users[email]) throw new Error('email_already_registered');
+  const salt = fdLocalRand(12);
+  users[email] = { name:String(name).trim().slice(0,60), salt, hash: await fdLocalHash(pass, salt) };
+  localStorage.setItem(FD_LOCAL_USERS_KEY, JSON.stringify(users));
+}
+async function fdLocalLogin(email, pass){
+  email = String(email).trim().toLowerCase();
+  const u = fdLocalUsers()[email];
+  if(!u || u.hash !== await fdLocalHash(pass, u.salt)) throw new Error('invalid_credentials');
+  return { token:'local.' + fdLocalRand(16), user:{ name:u.name, email } };
+}
+
+// ── Header login button + account menu ──
+function hdrUpdateAuthBtn(){
+  const btn = document.getElementById('hdrLoginBtn');
+  let name = '';
+  try{ if(fdToken()) name = localStorage.getItem(FEED_NAME_KEY) || 'অ্যাকাউন্ট'; }catch(e){}
+  if(btn){
+    btn.textContent = name ? '👤 ' + name.split(' ')[0].slice(0,12) : 'লগইন';
+    btn.setAttribute('aria-haspopup', name ? 'menu' : 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  const dn = document.querySelector('#appDrawer .drawer-name'); if(dn) dn.textContent = name || 'EduHub User';
+  const dl = document.getElementById('drawerAuthLabel'); if(dl) dl.textContent = name ? 'লগআউট' : 'লগইন / রেজিস্টার';
+  if(!name) hdrCloseAcctMenu();
+}
+function hdrCloseAcctMenu(){
+  const m = document.getElementById('hdrAcctMenu'); if(m) m.style.display = 'none';
+  const b = document.getElementById('hdrLoginBtn'); if(b) b.setAttribute('aria-expanded','false');
+}
+function hdrAuthClick(e){
+  if(e) e.stopPropagation();
+  if(!fdToken()){ openFeedAuth(); return; }
+  const btn = document.getElementById('hdrLoginBtn');
+  let m = document.getElementById('hdrAcctMenu');
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'hdrAcctMenu'; m.setAttribute('role','menu');
+    m.style.cssText = 'position:fixed;z-index:9700;min-width:190px;background:var(--card);border:1px solid var(--border2);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:none;';
+    m.innerHTML = '<div id="hdrAcctName" style="padding:8px 12px 6px;font-size:.78rem;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border);margin-bottom:4px;"></div>'
+      + '<button type="button" role="menuitem" class="hdr-acct-item" onclick="hdrCloseAcctMenu();go(\'feed\')">🌊 আমার ফিড</button>'
+      + '<button type="button" role="menuitem" class="hdr-acct-item" onclick="hdrCloseAcctMenu();fdLogout();showToast(\'লগআউট হয়েছে\')">🚪 লগআউট</button>';
+    document.body.appendChild(m);
+  }
+  if(m.style.display === 'block'){ hdrCloseAcctMenu(); return; }
+  document.getElementById('hdrAcctName').textContent = localStorage.getItem(FEED_NAME_KEY) || '';
+  const r = btn.getBoundingClientRect();
+  m.style.top = (r.bottom + 8) + 'px';
+  m.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  m.style.display = 'block';
+  btn.setAttribute('aria-expanded','true');
+}
+function drawerAuth(){
+  closeDrawer();
+  if(fdToken()){ fdLogout(); showToast('লগআউট হয়েছে'); } else { openFeedAuth(); }
+}
+document.addEventListener('click', e=>{
+  const m = document.getElementById('hdrAcctMenu');
+  if(m && m.style.display === 'block' && !m.contains(e.target)) hdrCloseAcctMenu();
+});
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hdrUpdateAuthBtn); else hdrUpdateAuthBtn();
+
+// ── Cart summary (old inline handler never showed "cart empty": 'text'+''||'x' is always truthy) ──
+function showCartSummary(){
+  const items = AppState.getCart();
+  showToast(items.length ? 'কার্ট: ' + items.map(i=>i.name).join(', ') : 'কার্ট খালি');
+}
+
+// ── Keyboard access for href-less nav links (<a onclick>, drawer rows, chips) + skip link ──
+function skipToMain(e){
+  e.preventDefault();
+  const pg = document.querySelector('.page.active');
+  if(pg){ pg.setAttribute('tabindex','-1'); pg.focus(); }
+}
+function eehKeyboardLinks(){
+  document.querySelectorAll('a[onclick]:not([href]), .drawer-item[onclick], .eco-item[onclick], .cl-chip[onclick], .brand[onclick]').forEach(el=>{
+    if(el.dataset.kbd) return;
+    el.dataset.kbd = '1';
+    if(!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if(!el.hasAttribute('role')) el.setAttribute('role', el.tagName==='A' ? 'link' : 'button');
+  });
+}
+document.addEventListener('keydown', e=>{
+  const t = e.target;
+  if((e.key==='Enter' || e.key===' ') && t && t.dataset && t.dataset.kbd==='1'){ e.preventDefault(); t.click(); }
+});
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', eehKeyboardLinks); else eehKeyboardLinks();
 
 // ══════════════════════════════════════════════════════
 // 📮 Feed composer — post to ANY wing (cross-platform, unlike Community's
@@ -11470,13 +11818,16 @@ async function qrSubmit(){
   const isEmail = contact.includes('@');
   btn.disabled=true; btn.textContent='অপেক্ষা করুন…';
   try{
-    const base = window.VOD_API_BASE || '';
-    const res = await fetch(base+'/auth/quick-register', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({name, [isEmail?'email':'phone']: contact})
-    });
-    const data = await res.json();
-    if(!res.ok) throw new Error(data.error||'failed');
+    const data = await fdTry(async ()=>{
+      const base = window.VOD_API_BASE || '';
+      const res = await fetch(base+'/auth/quick-register', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({name, [isEmail?'email':'phone']: contact})
+      });
+      const j = await res.json();
+      if(!res.ok) throw new Error(j.error||'failed');
+      return j;
+    }, async ()=>({ token:'local.' + fdLocalRand(16), user:{ name } })); // offline: device-local session
     localStorage.setItem(FEED_TOKEN_KEY, data.token);
     localStorage.setItem(FEED_NAME_KEY, data.user.name);
     try{ localStorage.setItem('eeh_visited','1'); }catch(e){}
@@ -11601,20 +11952,14 @@ async function sectToggleInterest(key, isChecked){
 function hwpAppInit(){
   sectRenderTree(); // always render — must run before the login-redirect below returns early
   // Returning, logged-in visitor → Feed is the default landing page.
-  // First-time visitor with no session → show the quick-registration modal.
-  let visited = false;
-  try{ visited = localStorage.getItem('eeh_visited') === '1'; }catch(e){}
-
+  // First-time visitors are NOT interrupted any more: the quick-registration popup no longer opens on its own.
+  // (The modal markup + qrSubmit/qrSkip stay in place in case you want to trigger it manually later.)
   if(fdToken()){
     go('feed'); // skip rendering the ecosystem taxonomy — we're navigating away immediately
     return;
   }
   renderEcoTaxonomy();
   loadHomeWingPreviews();
-  if(!visited){
-    const modal = document.getElementById('qrModal');
-    if(modal){ modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  }
 }
 
 function addCart(e,name){
@@ -15706,7 +16051,7 @@ const WF_WINGS = [
   ['class5-psc','📙','পিএসসি / ক্লাস ৫','ক্লাস ৫-এর পড়া ও প্রস্তুতি','learn'],
   ['ai','🤖','এআই টুলস','এআই টিউটর, স্টাডি প্ল্যান ও ফ্রি মডেল টেস্ট','learn practice'],
   ['certifications','📜','পরীক্ষা ও সার্টিফিকেট','নিয়মিত পরীক্ষা ও সার্টিফিকেট','practice'],
-  ['kids','🧒','কিডস উইং','শিশুদের জন্য খেলতে খেলতে শেখা','kids learn'],
+  ['kids','🧒','কিডস উইং','শিশুদের জন্য খেলতে খেলতে শেখা','kids learn drawing আঁকা'],
   ['tuition','📍','টিউশন হাব','টিউটর ও টিউশন খুঁজুন, এলাকা অনুযায়ী','connect'],
   ['community','👥','কমিউনিটি','স্টাডি রুম ও আলোচনা','connect'],
   ['feed','📰','ফিড','আপনার আগ্রহ অনুযায়ী কনটেন্ট','connect learn'],
@@ -15833,7 +16178,7 @@ function closeDrawer() {
 // ── Search ──
 const SEARCH_INDEX = [
   {i:'🎓',n:'Academy',s:'কোর্স, লাইভ ক্লাস, রেকর্ডেড',p:'academy'},
-  {i:'🧸',n:'Kids & Baby World',s:'Phonics, CVC, Abacus, Brain Games, ছড়া',p:'kids'},
+  {i:'🧸',n:'Kids & Baby World',s:'Phonics, CVC, Abacus, Brain Games, আঁকার প্যাড',p:'kids'},
   {i:'👩‍🏫',n:'Teachers',s:'শিক্ষক, টিউটর, Home Tutor',p:'teachers'},
   {i:'🌐',n:'Higher Study',s:'স্কলারশিপ, SOP Checker, AI Evaluator',p:'higherstudy'},
   {i:'🤖',n:'AI Tools',s:'AI Tutor, Chatbot, Image Gen',p:'ai'},
@@ -15948,7 +16293,12 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_prompt=e;i
 // ── Keyboard shortcuts ──
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openSearch();}
-  if(e.key==='Escape'){closeSearch();closeNotif();closeDrawer();}
+  if(e.key==='Escape'){
+    closeSearch();closeNotif();closeDrawer();hdrCloseAcctMenu();
+    if(document.getElementById('fdAuthModal')?.classList.contains('open')) closeFeedAuth();
+    if(document.getElementById('kwModuleModal')?.classList.contains('open')) closeKidsModule();
+    if(document.getElementById('kwParentModal')?.classList.contains('open')) closeKidsParentModal();
+  }
 });
 
 // ── URL param routing ──
