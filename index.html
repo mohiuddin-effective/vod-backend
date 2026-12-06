@@ -1027,7 +1027,6 @@ footer ul li a:hover{color:var(--gold);}
 }
 .exp-card:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
 .exp-icon{font-size:1.2rem;}
-.exp-info{}
 .exp-name{font-size:.8rem;font-weight:700;color:#fff;}
 .exp-sub{font-size:.66rem;color:rgba(255,255,255,.6);}
 
@@ -3068,7 +3067,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .nac-thumb{width:120px;height:86px;border-radius:var(--r);background:linear-gradient(135deg,var(--deep),var(--lift));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;}
 .nac-cat{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
 .nac-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--text);transition:color .18s;margin-bottom:6px;}
-.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.nac-excerpt{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .nac-meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.67rem;color:var(--text3);}
 .nac-meta .nac-author{display:flex;align-items:center;gap:4px;}
 .nac-meta .nac-read{background:var(--deep);border-radius:4px;padding:1px 6px;}
@@ -3362,7 +3361,7 @@ button, .btn-gold, .btn-outline, .btn-teal, .btn-sm,
 .jn-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--indigo));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%;}
 .jn-prog-txt{font-size:.7rem;font-weight:700;color:var(--indigo);white-space:nowrap;}
 /* Steps */
-.jnf-role-wrap{}
+
 .jn-step{display:none;}
 .jn-step.active{display:block;animation:jnFadeIn .25s ease;}
 @keyframes jnFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -6970,7 +6969,7 @@ textarea.jni{min-height:80px;resize:vertical;}
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.5rem;">🔥</span><div><div style="font-weight:700;font-size:.88rem;">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.7rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:20px;">
               <div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.66rem;color:var(--text3);">পয়েন্ট</div></div>
@@ -9746,7 +9745,7 @@ app = <span class="bp-fn">FastAPI</span>()
             <div class="dn-item"><span class="di-icon">📓</span>নোটস ও বুকমার্ক</div>
             <div class="dn-item"><span class="di-icon">🤖</span>AI Tutor</div>
             <div class="dn-item"><span class="di-icon">🎮</span>Leaderboard #১২</div>
-            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),\'dsh-std-coins\')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
+            <div class="dn-item" onclick="dt(document.querySelector('[onclick*=dsh-std-coins]'),'dsh-std-coins')"><span class="di-icon">🪙</span>Gold Coins (৩৮৫)</div>
             <div class="dn-item"><span class="di-icon">📦</span>অর্ডার হিস্ট্রি</div>
             <div class="dn-item"><span class="di-icon">💼</span>Career টুলস</div>
             <div class="dn-item"><span class="di-icon">💳</span>পেমেন্ট</div>
@@ -9754,7 +9753,7 @@ app = <span class="bp-fn">FastAPI</span>()
           </div>
         </div>
         <div class="dash-main">
-          <div class="gamify-bar" style=";border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div class="gamify-bar" style="border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.6rem;">🔥</span><div><div style="font-weight:700;font-size:.9rem;color:var(--text);">১৪ দিনের Daily Streak!</div><div style="font-family:'Noto Serif Bengali',serif;font-size:.72rem;color:var(--text3);">আজও পড়াশোনা চালিয়ে যান</div></div></div>
             <div style="display:flex;gap:22px;"><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">৩৮৫</div><div style="font-size:.68rem;color:var(--text3);">পয়েন্ট</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">#১২</div><div style="font-size:.68rem;color:var(--text3);">র‌্যাংক</div></div><div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--green);">৳৫০</div><div style="font-size:.68rem;color:var(--text3);">ডিসকাউন্ট</div></div></div>
           </div>
