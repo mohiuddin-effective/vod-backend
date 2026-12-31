@@ -25,3 +25,18 @@ Errors: non-2xx with `{error: "invalid_otp" \| "expired_otp" \| "too_many_attemp
 These rules were derived from reading the open-source HelloSquare kit (AGPL-3.0 with a mandatory visible-credit term).
 No HelloSquare code or assets are included in this site. If you copy any of its code, logos or templates,
 AGPL-3.0 and its credit requirement apply to what you publish.
+
+## CORS (required — otherwise the browser blocks every call from your domain)
+Your Render backend must allow the site's origin(s) and the headers the front end sends:
+```js
+// Express example
+const cors = require('cors');
+app.use(cors({
+  origin: ['https://YOUR-DOMAIN.com', 'https://www.YOUR-DOMAIN.com'],   // exact origins, no trailing slash
+  methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type','Authorization'],
+}));
+app.options('*', cors());   // answer preflight requests
+```
+The page also pings `GET /health` once after load to wake a sleeping Render instance (no-cors; the reply is ignored).
+Forgot-password waits up to 40 s for a cold-starting server before it falls back to Demo Mode.
