@@ -17769,7 +17769,7 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
   function err(msg){ var e=$('frErr'); if(e) e.textContent=msg||''; }
 
   async function api(path,body){
-    var base=window.VOD_API_BASE||'', ctl=new AbortController(), to=setTimeout(function(){ctl.abort();},8000), res;
+    var base=window.VOD_API_BASE||'', ctl=new AbortController(), to=setTimeout(function(){ctl.abort();},40000), res;
     try{
       res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
     }catch(e){ clearTimeout(to); var u=new Error('unreachable'); u.unreachable=true; throw u; }
@@ -17822,16 +17822,17 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
       S.payload=payload;
     } else payload=S.payload;
     var blocked=sendBlocked(S.ident); if(blocked) return err(blocked);
-    S.busy=true; var b=$(isResend?'frResend':'frSend'); if(b) b.disabled=true; err('');
+    S.busy=true; var b=$(isResend?'frResend':'frSend');
+    var wake=setTimeout(function(){ if(S.busy) err('সার্ভারের সাথে সংযোগ হচ্ছে… প্রথমবার ২০–৪০ সেকেন্ড লাগতে পারে · Waking the server, please wait…'); },4000); if(b) b.disabled=true; err('');
     try{
       if(S.demo && isResend) throw Object.assign(new Error('unreachable'),{unreachable:true});
       await api('/auth/forgot-password',payload);
       S.demo=false;
     }catch(e){
       if(e.unreachable){ S.demo=true; S.demoOtp=String(Math.floor(100000+Math.random()*900000)); $('frDemoCode').textContent=S.demoOtp; }
-      else { S.busy=false; if(b) b.disabled=false; return say(e); }
+      else { clearTimeout(wake); S.busy=false; if(b) b.disabled=false; return say(e); }
     }
-    S.busy=false; recordSend(S.ident); S.sentAt=Date.now();
+    clearTimeout(wake); S.busy=false; recordSend(S.ident); S.sentAt=Date.now(); err('');
     $('frSentTo').textContent=(S.mode==='email'?S.ident:S.ident.replace(/(\+880\d{2})\d{4}(\d{3})/,'$1••••$2'));
     S.fails=0; clearOtp(); show(2); startTimer();
     if(b) b.disabled=false;
@@ -18042,6 +18043,15 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
     sk.classList.remove('is-timeout'); seenSince.set(sk,Date.now());
     retryFor(sk);
   });
+
+  /* Backend warm-up: Render free instances sleep; ping /health once when the browser is idle so login/feed are fast */
+  try{
+    var base=window.VOD_API_BASE;
+    if(base && navigator.onLine!==false){
+      var ping=function(){ fetch(base+'/health',{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){}); };
+      if('requestIdleCallback' in window) requestIdleCallback(ping,{timeout:4000}); else setTimeout(ping,2500);
+    }
+  }catch(e){}
 
   /* 1 · Service worker (cache-first static, stale-while-revalidate HTML) */
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
