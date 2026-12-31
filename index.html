@@ -17709,7 +17709,7 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
 
   <div id="frS2" hidden>
    <h2 class="fr-h">কোড লিখুন · Enter the code</h2>
-   <p class="fr-p"><span id="frSentTo"></span> -এ ৬ সংখ্যার কোড পাঠানো হয়েছে (যদি অ্যাকাউন্ট থাকে)। · A 6-digit code was sent if the account exists.</p>
+   <p class="fr-p"><span id="frSentTo"></span> -এ ৬ সংখ্যার কোড পাঠানো হয়েছে (যদি অ্যাকাউন্ট থাকে)। · A 6-digit code was sent if the account exists. কোড ৫ মিনিট কার্যকর · Valid for 5 minutes.</p>
    <div class="fr-otp" id="frOtp" role="group" aria-label="৬ সংখ্যার OTP · 6-digit OTP">
      <input type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="অঙ্ক ১ · Digit 1">
      <input type="text" inputmode="numeric" maxlength="1" aria-label="অঙ্ক ২ · Digit 2">
@@ -17749,7 +17749,16 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
   'use strict';
   var $=function(id){ return document.getElementById(id); };
   var S={step:1,mode:'email',ident:'',payload:null,demo:false,demoOtp:'',token:'',left:0,timer:null,busy:false,lastFocus:null,fails:0};
-  var RESEND=60;
+  var RESEND=60, TTL_MS=5*60*1000, MAX_TRIES=5, BURST_MAX=3, BURST_MS=10*60*1000, DAY_MAX=5;   // same limits the server should enforce
+  function sendLog(){ try{ return JSON.parse(localStorage.getItem('eeh_otp_sends')||'{}'); }catch(e){ return {}; } }
+  function recordSend(id){ try{ var m=sendLog(), now=Date.now(); m[id]=(m[id]||[]).filter(function(t){return now-t<86400000;}).concat(now); localStorage.setItem('eeh_otp_sends',JSON.stringify(m)); }catch(e){} }
+  function sendBlocked(id){            // → message string or ''
+    var now=Date.now(), l=(sendLog()[id]||[]).filter(function(t){return now-t<86400000;});
+    if(l.length>=DAY_MAX) return 'আজকের জন্য কোড চাওয়ার সীমা শেষ। কাল আবার চেষ্টা করুন · Daily limit reached.';
+    var recent=l.filter(function(t){return now-t<BURST_MS;});
+    if(recent.length>=BURST_MAX){ var mins=Math.max(1,Math.ceil((BURST_MS-(now-recent[0]))/60000)); return 'অনেকবার কোড চাওয়া হয়েছে। '+mins+' মিনিট পরে আবার চেষ্টা করুন · Too many codes requested.'; }
+    return '';
+  }
 
   function bdPhone(raw){
     var d=String(raw||'').replace(/[\s\-()]/g,'').replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);});
@@ -17770,7 +17779,7 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
     if(!res.ok){ var er=new Error(data.error||'request_failed'); er.code=data.error||'request_failed'; throw er; }
     return data;
   }
-  var MSG={invalid_otp:'কোডটি সঠিক নয়। আবার চেষ্টা করুন · Incorrect code.',expired_otp:'কোডের মেয়াদ শেষ। নতুন কোড নিন · Code expired.',rate_limited:'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার করুন · Too many attempts.',request_failed:'কিছু ভুল হয়েছে। আবার চেষ্টা করুন · Something went wrong.'};
+  var MSG={too_many_attempts:'অনেকবার ভুল কোড দেওয়া হয়েছে। নতুন কোড নিন · Too many wrong attempts.',invalid_otp:'কোডটি সঠিক নয়। আবার চেষ্টা করুন · Incorrect code.',expired_otp:'কোডের মেয়াদ শেষ। নতুন কোড নিন · Code expired.',rate_limited:'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার করুন · Too many attempts.',request_failed:'কিছু ভুল হয়েছে। আবার চেষ্টা করুন · Something went wrong.'};
   function say(e){ err(MSG[e&&e.code]||MSG.request_failed); }
 
   /* ── rendering ── */
@@ -17812,6 +17821,7 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
       }
       S.payload=payload;
     } else payload=S.payload;
+    var blocked=sendBlocked(S.ident); if(blocked) return err(blocked);
     S.busy=true; var b=$(isResend?'frResend':'frSend'); if(b) b.disabled=true; err('');
     try{
       if(S.demo && isResend) throw Object.assign(new Error('unreachable'),{unreachable:true});
@@ -17821,9 +17831,9 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
       if(e.unreachable){ S.demo=true; S.demoOtp=String(Math.floor(100000+Math.random()*900000)); $('frDemoCode').textContent=S.demoOtp; }
       else { S.busy=false; if(b) b.disabled=false; return say(e); }
     }
-    S.busy=false;
+    S.busy=false; recordSend(S.ident); S.sentAt=Date.now();
     $('frSentTo').textContent=(S.mode==='email'?S.ident:S.ident.replace(/(\+880\d{2})\d{4}(\d{3})/,'$1••••$2'));
-    clearOtp(); show(2); startTimer();
+    S.fails=0; clearOtp(); show(2); startTimer();
     if(b) b.disabled=false;
   }
 
@@ -17870,6 +17880,7 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
   async function verify(){
     if(S.busy) return; var code=otpValue();
     if(code.length<6) return err('৬ সংখ্যার কোড দিন · Enter the 6-digit code');
+    if(S.sentAt && Date.now()-S.sentAt>TTL_MS){ S.left=0; tick(); clearOtp(); return err(MSG.expired_otp); }
     S.busy=true; $('frVerify').disabled=true; err('');
     try{
       if(S.demo){
@@ -17881,8 +17892,10 @@ document.querySelectorAll('input, textarea, select').forEach(el => {
       }
       S.fails=0; clearInterval(S.timer); S.busy=false; $('frVerify').disabled=false; show(3);
     }catch(e){
-      S.busy=false; $('frVerify').disabled=false; say(e);
-      if(e.code==='invalid_otp'){ clearOtp(); var f=otpInputs()[0]; if(f) f.focus(); }
+      S.busy=false; $('frVerify').disabled=false;
+      if(e.code==='invalid_otp'){ S.fails++; if(S.fails>=MAX_TRIES){ e={code:'too_many_attempts'}; S.left=0; tick(); } }
+      say(e);
+      if(e.code==='invalid_otp'||e.code==='too_many_attempts'){ clearOtp(); var f=otpInputs()[0]; if(f) f.focus(); }
     }
   }
 
